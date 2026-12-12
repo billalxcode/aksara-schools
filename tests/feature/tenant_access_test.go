@@ -7,6 +7,8 @@ import (
 	"go.laravel.com/model"
 
 	identityfactories "app/modules/identity/database/factories"
+	platformfactories "app/modules/platform/database/factories"
+	platformmodels "app/modules/platform/models"
 	testkit "app/tests"
 )
 
@@ -57,4 +59,32 @@ func TestProbeDoesNotShareAnotherSchoolsRole(t *testing.T) {
 		AssertOK().
 		AssertProp("access.role", nil).
 		AssertProp("access.permissions", []string{})
+}
+
+func TestProbeSharesBranding(t *testing.T) {
+	client := testkit.New(t)
+	tenant := newTenant(t, client, "demo.example.com")
+
+	client.ActingAs(&tenant.user).
+		Get("https://demo.example.com/account/school").
+		AssertOK().
+		AssertProp("branding.school_name", tenant.school.Name).
+		AssertProp("branding.display_name", tenant.school.Name).
+		AssertProp("branding.theme", "default")
+}
+
+func TestProbeSharesSchoolBranding(t *testing.T) {
+	client := testkit.New(t)
+	tenant := newTenant(t, client, "demo.example.com")
+
+	client.Create(platformfactories.SchoolBranding.For("school", tenant.school), func(branding *platformmodels.SchoolBranding) {
+		branding.DisplayName = new("SMAN Satu")
+		branding.Theme = "warm"
+	})
+
+	client.ActingAs(&tenant.user).
+		Get("https://demo.example.com/account/school").
+		AssertOK().
+		AssertProp("branding.display_name", "SMAN Satu").
+		AssertProp("branding.theme", "warm")
 }

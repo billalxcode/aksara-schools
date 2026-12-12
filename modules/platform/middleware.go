@@ -133,13 +133,23 @@ func (RequireTenant) Handle(r *web.Request, next web.Next) *web.Response {
 	return next(r)
 }
 
-// ShareTenant adds the public tenant shape to Inertia responses.
+// ShareTenant adds the public tenant shape and branding to Inertia
+// responses.
 type ShareTenant struct{}
 
 func (ShareTenant) Handle(r *web.Request, next web.Next) *web.Response {
-	if school, ok := SchoolFrom(r); ok {
-		inertia.Share(r, "school", Summarize(school))
+	school, ok := SchoolFrom(r)
+	if !ok {
+		return next(r)
 	}
+
+	branding, err := Branding(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	inertia.Share(r, "school", Summarize(school))
+	inertia.Share(r, "branding", branding)
 
 	return next(r)
 }

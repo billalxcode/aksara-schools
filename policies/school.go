@@ -23,6 +23,12 @@ func UpdateSettings(school *platformmodels.School) auth.Ability[appmodels.User] 
 	return schoolAbility(platform.PermissionSettingsUpdate, school)
 }
 
+// UpdateBranding allows a member with the branding permission to change the
+// branding of the school in their tenant context.
+func UpdateBranding(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(platform.PermissionBrandingUpdate, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
