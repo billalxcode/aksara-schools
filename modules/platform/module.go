@@ -4,6 +4,7 @@ import (
 	"context"
 
 	laravel "go.laravel.com"
+	"go.laravel.com/middleware"
 
 	"app/modules/moduleapi"
 	"app/modules/platform/database/migrations"
@@ -27,10 +28,15 @@ func (*Module) Metadata() moduleapi.Metadata {
 		RouteNamePrefix:   "platform.",
 		FrontendNamespace: "platform",
 		DataPolicy:        moduleapi.DataBlocked,
+		Tables:            []string{"schools", "school_domains"},
 	}
 }
 
 func (m *Module) Register(app *laravel.Registrar) error {
+	app.Middleware(func(m *laravel.Middleware) {
+		m.Replace(middleware.TrustHosts{Hosts: []string{"*"}})
+		m.Global.Append(ResolveTenant{})
+	})
 	app.Services(m)
 	app.Migrations(migrations.All...)
 	app.Seeders(seeders.All...)

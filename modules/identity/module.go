@@ -4,10 +4,15 @@ import (
 	"context"
 
 	laravel "go.laravel.com"
+	"go.laravel.com/config"
+	"go.laravel.com/routing"
+	"go.laravel.com/web"
 
 	"app/modules/identity/database/migrations"
 	"app/modules/identity/database/seeders"
+	"app/modules/identity/handlers/account"
 	"app/modules/moduleapi"
+	"app/modules/platform"
 )
 
 type Module struct{}
@@ -28,6 +33,7 @@ func (*Module) Metadata() moduleapi.Metadata {
 		RouteNamePrefix:   "identity.",
 		FrontendNamespace: "identity",
 		DataPolicy:        moduleapi.DataBlocked,
+		Tables:            []string{"school_memberships"},
 	}
 }
 
@@ -35,6 +41,17 @@ func (m *Module) Register(app *laravel.Registrar) error {
 	app.Services(m)
 	app.Migrations(migrations.All...)
 	app.Seeders(seeders.All...)
+	app.Web(func(route *routing.Router, cfg *config.Config) {
+		route.Name("identity.").Middleware(
+			platform.RequireTenant{},
+			RequireMembership{},
+			platform.ShareTenant{},
+		).Get("/account/school", func(r *web.Request) *web.Response {
+			membership, _ := MembershipFrom(r)
+
+			return account.ShowSchool(r, membership)
+		}).Name("account.school")
+	})
 
 	return nil
 }
