@@ -13,4 +13,5 @@ var All = []db.Migration{
 	{Name: "2026_12_12_000510_platform_create_feature_flags_table", Run: createFeatureFlagsTable},
 	{Name: "2026_12_12_000600_platform_create_school_branding_table", Run: createSchoolBrandingTable},
 	{Name: "2026_12_13_000700_platform_add_verification_token_to_school_domains", Run: addVerificationTokenToSchoolDomains},
+	{Name: "2026_12_13_000800_platform_create_audit_logs_table", Run: createAuditLogsTable},
 }
