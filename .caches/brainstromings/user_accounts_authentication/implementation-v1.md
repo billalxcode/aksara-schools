@@ -167,6 +167,7 @@ Framework menemukan beberapa halaman berdasarkan nama route persis, sehingga rou
 | --- | --- | --- | --- |
 | GET | `/login` | `login` | `auth.RedirectIfAuthenticated` |
 | POST | `/login` | - | - |
+| GET | `/home` | `home` | `auth.Authenticate` |
 | POST | `/logout` | `identity.logout` | `auth.Authenticate` |
 | GET | `/forgot-password` | `identity.password.request` | `auth.RedirectIfAuthenticated` |
 | POST | `/forgot-password` | - | `middleware.ThrottlePerMinute(6)` |
@@ -192,7 +193,7 @@ route.Name("identity.").Middleware(
 ```
 
 - Guest pada route tenant diarahkan ke `/login`.
-- Route `/` dinamai `home` agar `auth.RedirectIfAuthenticated` memiliki tujuan.
+- Route `/home` bernama `home` (authenticated) agar `auth.RedirectIfAuthenticated` dan redirect setelah login memiliki tujuan dengan path nyata; route root `/` tidak dinamai karena URL root tanpa trailing slash tidak cocok dengan route `/`.
 
 ### 7.1 Halaman Inertia
 
@@ -347,7 +348,6 @@ File: `tests/feature/authentication_test.go`.
 - `models/user.go` (`MustVerifyEmail`)
 - `modules/identity/module.go` (route registration)
 - `bootstrap/app.go` (bila share auth user diperlukan)
-- `routes/web.go` (nama `home`)
 - `resources/js/modules/identity/pages/Auth/Login.tsx`, `ForgotPassword.tsx`, `ResetPassword.tsx`, `VerifyEmail.tsx`
 - `tests/feature/authentication_test.go`
 

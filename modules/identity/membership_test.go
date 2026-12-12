@@ -61,7 +61,7 @@ func TestGuestUnauthorized(t *testing.T) {
 	client := testkit.New(t)
 	newProbeTenant(t, client, "demo.example.com")
 
-	client.Get("https://demo.example.com/account/school").AssertUnauthorized()
+	client.WithoutRedirects().Get("https://demo.example.com/account/school").AssertRedirect("/login")
 }
 
 type probeTenant struct {
