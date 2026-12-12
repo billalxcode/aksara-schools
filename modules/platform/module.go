@@ -29,7 +29,7 @@ func (*Module) Metadata() moduleapi.Metadata {
 		FrontendNamespace: "platform",
 		DataPolicy:        moduleapi.DataBlocked,
 		PermissionKeys:    []string{PermissionSchoolUpdate, PermissionSettingsUpdate},
-		Tables:            []string{"schools", "school_domains", "school_settings"},
+		Tables:            []string{"schools", "school_domains", "school_settings", "platform_admins"},
 	}
 }
 
