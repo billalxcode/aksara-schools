@@ -35,6 +35,12 @@ func ManageDomains(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(platform.PermissionDomainsManage, school)
 }
 
+// UpdateLocalization allows a member with the localization permission to
+// change the locale and timezone of the school in their tenant context.
+func UpdateLocalization(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(platform.PermissionLocalizationUpdate, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
