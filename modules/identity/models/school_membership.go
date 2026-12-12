@@ -28,4 +28,5 @@ type SchoolMembership struct {
 
 	School *platformmodels.School `json:"school,omitzero" model:"belongs_to"`
 	User   *appmodels.User        `json:"user,omitzero" model:"belongs_to"`
+	Role   *Role                  `json:"role,omitzero" model:"belongs_to"`
 }

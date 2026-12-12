@@ -11,6 +11,7 @@ import (
 	"app/modules/identity/database/migrations"
 	"app/modules/identity/database/seeders"
 	"app/modules/identity/handlers/account"
+	"app/modules/identity/permissions"
 	"app/modules/moduleapi"
 	"app/modules/platform"
 )
@@ -33,7 +34,8 @@ func (*Module) Metadata() moduleapi.Metadata {
 		RouteNamePrefix:   "identity.",
 		FrontendNamespace: "identity",
 		DataPolicy:        moduleapi.DataBlocked,
-		Tables:            []string{"school_memberships"},
+		PermissionKeys:    permissions.Keys(),
+		Tables:            []string{"school_memberships", "roles", "permissions", "role_permissions"},
 	}
 }
 
@@ -45,6 +47,7 @@ func (m *Module) Register(app *laravel.Registrar) error {
 		route.Name("identity.").Middleware(
 			platform.RequireTenant{},
 			RequireMembership{},
+			ShareAccess{},
 			platform.ShareTenant{},
 		).Get("/account/school", func(r *web.Request) *web.Response {
 			membership, _ := MembershipFrom(r)

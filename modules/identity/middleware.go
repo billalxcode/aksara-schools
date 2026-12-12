@@ -5,6 +5,7 @@ import (
 
 	"go.laravel.com/auth"
 	"go.laravel.com/db"
+	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/web"
 
@@ -43,4 +44,48 @@ func (RequireMembership) Handle(r *web.Request, next web.Next) *web.Response {
 	}
 
 	return next(r.WithContext(WithMembership(r.Context(), &membership)))
+}
+
+// Permission rejects members who do not hold Key. It must run after
+// RequireMembership.
+type Permission struct {
+	Key string
+}
+
+func (m Permission) Handle(r *web.Request, next web.Next) *web.Response {
+	allowed, err := Permits(r, m.Key)
+	if err != nil {
+		return web.Fail(err)
+	}
+	if !allowed {
+		return platform.AbortRequest(r, http.StatusForbidden, "forbidden", "Anda tidak memiliki izin untuk tindakan ini.")
+	}
+
+	return next(r)
+}
+
+// ShareAccess adds the member's role and permission keys to Inertia props.
+type ShareAccess struct{}
+
+func (ShareAccess) Handle(r *web.Request, next web.Next) *web.Response {
+	if _, ok := MembershipFrom(r); !ok {
+		return next(r)
+	}
+
+	role, err := memberRole(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	keys, err := Permissions(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	inertia.Share(r, "access", inertia.Props{
+		"role":        role,
+		"permissions": keys,
+	})
+
+	return next(r)
 }

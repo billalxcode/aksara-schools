@@ -19,9 +19,22 @@ interface Membership {
     joined_at: string | null;
 }
 
+interface Role {
+    id: number;
+    key: string;
+    name: string;
+    type: 'built_in' | 'custom';
+}
+
+interface Access {
+    role: Role | null;
+    permissions: string[];
+}
+
 interface Props {
     school: School;
     membership: Membership;
+    access?: Access;
     [key: string]: unknown;
 }
 
@@ -46,13 +59,14 @@ function formatJoinedAt(joinedAt: string | null, timezone: string) {
 }
 
 export default function AccountSchool() {
-    const { school, membership } = usePage<Props>().props;
+    const { school, membership, access } = usePage<Props>().props;
 
     const rows = [
         { label: 'Jenis sekolah', value: schoolTypeLabels[school.type] },
         { label: 'Kode sekolah', value: school.slug },
         { label: 'Zona waktu', value: school.timezone },
         { label: 'Bergabung', value: formatJoinedAt(membership.joined_at, school.timezone) },
+        { label: 'Peran', value: access?.role?.name ?? 'Belum ditugaskan' },
     ];
 
     return (
@@ -93,6 +107,29 @@ export default function AccountSchool() {
                                 </div>
                             ))}
                         </dl>
+                    </section>
+
+                    <section className="mt-6 rounded-lg border border-[#1F1D1A]/12 bg-white">
+                        <div className="border-b border-[#1F1D1A]/10 px-5 py-4">
+                            <span className="text-sm font-medium">Izin akses</span>
+                        </div>
+
+                        {access && access.permissions.length > 0 ? (
+                            <ul className="flex flex-wrap gap-2 px-5 py-4">
+                                {access.permissions.map((permission) => (
+                                    <li
+                                        key={permission}
+                                        className="rounded-md border border-[#1F1D1A]/10 bg-[#FAF8F4] px-2 py-1 font-mono text-xs text-[#4A463F]"
+                                    >
+                                        {permission}
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className="px-5 py-4 text-sm text-[#6B665E]">
+                                Belum ada izin yang diberikan untuk peran ini.
+                            </p>
+                        )}
                     </section>
 
                     <p className="mt-8 text-sm text-[#6B665E]">

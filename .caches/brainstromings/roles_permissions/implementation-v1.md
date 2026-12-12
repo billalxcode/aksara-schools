@@ -248,7 +248,7 @@ Katalog ada di `modules/identity/permissions/catalog.go`:
 
 ### 8.4 Seeding built-in role
 
-- Seeder `identity:roles` melakukan upsert 12 built-in role dari `v1` dengan `school_id = NULL`, `type = built_in`, `is_locked = true`.
+- Seeder `identity:roles` melakukan upsert 11 built-in role sekolah dari `v1` dengan `school_id = NULL`, `type = built_in`, `is_locked = true`.
 - `platform_admin` tidak di-seed sebagai role sekolah pada fase ini; otorisasi platform adalah `Belum ditetapkan`.
 - Tidak ada `role_permissions` yang di-seed. Matrix adalah `Belum ditetapkan`.
 
@@ -449,7 +449,7 @@ Batas yang tetap berlaku: permission tidak menggantikan scoping tenant, dan scop
 ### 18.2 Seeding
 
 - [ ] `identity:permissions` idempotent dan mengisi katalog.
-- [ ] `identity:roles` idempotent dan mengisi 12 built-in role.
+- [ ] `identity:roles` idempotent dan mengisi 11 built-in role sekolah.
 - [ ] Menjalankan seeder dua kali tidak menggandakan baris.
 
 ### 18.3 Otorisasi
@@ -525,8 +525,10 @@ File: `tests/feature/tenant_access_test.go`.
 | --- | --- |
 | `TestProbeSharesRoleAndPermissions` | Role + permission tampil pada prop `access` |
 | `TestProbeSharesNullRole` | Membership tanpa role |
-| `TestMemberWithoutPermissionCannotUseGuardedRoute` | Route test dengan middleware `Permission` |
-| `TestPlatformAdminHasNoTenantAccess` | User tanpa membership `403` |
+| `TestProbeDoesNotShareAnotherSchoolsRole` | Role sekolah lain tidak bocor walau `role_id` ditulis langsung |
+| `TestPlatformAdminHasNoTenantAccess` | Ditutup oleh `TestNonMemberForbidden` dan `TestGuestUnauthorized` |
+
+Middleware `Permission` diuji pada package test `identity` (`TestPermissionMiddlewareAllowsAndDenies`) karena belum ada route produk yang memerlukan permission. Route test khusus adalah `Belum ditetapkan`.
 
 ### 19.4 Test yang tidak dijalankan pada fase ini
 
