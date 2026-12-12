@@ -1,7 +1,34 @@
 import '../css/app.css';
-import { createInertiaApp } from '@inertiajs/react';
+import { createInertiaApp, type ResolvedComponent } from '@inertiajs/react';
+
+type PageModule = { default: ResolvedComponent };
+
+const corePages = import.meta.glob<PageModule>('./pages/**/*.tsx');
+const modulePages = import.meta.glob<PageModule>('./modules/*/pages/**/*.tsx');
+
+function loadPage(page: () => Promise<PageModule>) {
+    return page().then((module) => module.default);
+}
+
+function resolvePage(name: string) {
+    const core = corePages[`./pages/${name}.tsx`];
+
+    if (core) {
+        return loadPage(core);
+    }
+
+    const [namespace, ...path] = name.split('/');
+    const module = modulePages[`./modules/${namespace.toLowerCase()}/pages/${path.join('/')}.tsx`];
+
+    if (module) {
+        return loadPage(module);
+    }
+
+    throw new Error(`Page not found: ${name}`);
+}
 
 void createInertiaApp({
+    resolve: resolvePage,
     serverHead: true,
     progress: {
         color: '#F53003',

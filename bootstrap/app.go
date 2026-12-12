@@ -16,6 +16,7 @@ import (
 	"app/jobs"
 	"app/listeners"
 	"app/models"
+	"app/modules"
 	"app/resources"
 	"app/routes"
 	"app/services"
@@ -23,6 +24,7 @@ import (
 
 func Options() laravel.Options {
 	return laravel.Options{
+		Packages: modules.All,
 		Routes: laravel.Routes{
 			Web:      routes.Web,
 			API:      routes.API,

@@ -5,16 +5,20 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 ## Project Layout
 
 - `bootstrap/app.go` — Application options (`bootstrap.Options()`), routes, middleware, database drivers, migrations, seeders, commands, schedule, listeners, jobs, and services.
-- `routes/` — Route definitions (`web.go`, `api.go`, `channels.go`).
-- `handlers/` — Request handler packages organized by resource.
-- `models/` — Database models (and `CurrentUser`).
+- `modules/registry.go` — The only place that imports every domain module and exposes `modules.All` to `bootstrap.Options`.
+- `modules/moduleapi/` — Shared module contract (`Metadata`, `Module`, `Registry`) and registry validation.
+- `modules/<key>/` — Domain module owned end to end: routes, handlers, models, actions, services, events, listeners, jobs, commands, workflows, and database migrations/seeders/factories.
+- `routes/` — Core route definitions (`web.go`, `api.go`, `channels.go`).
+- `handlers/` — Core request handler packages organized by resource.
+- `models/` — Core database models (and `CurrentUser`).
 - `services/` — Application services built in `services.New` and accessed via `services.From(ctx)`.
-- `commands/` — Console commands and scheduled tasks.
-- `jobs/` — Queued jobs.
-- `events/` & `listeners/` — Application events and listeners.
-- `database/` — Migrations, seeders, and factories.
-- `resources/js/pages/` — Inertia React page components.
-- `tests/feature/` — Feature and direct component tests using `tests.New(t)`.
+- `commands/` — Core console commands and scheduled tasks.
+- `jobs/` — Core queued jobs.
+- `events/` & `listeners/` — Core application events and listeners.
+- `database/` — Core migrations, seeders, and factories.
+- `resources/js/pages/` — Core Inertia React page components.
+- `resources/js/modules/<key>/pages/` — Module-owned Inertia React page components.
+- `tests/feature/` — Cross-module feature and direct component tests using `tests.New(t)`.
 
 ## Commands
 
@@ -28,6 +32,9 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 
 ## Conventions
 
+- Put new domain code in the owning `modules/<key>/` package. Module packages implement `moduleapi.Module`, register their own routes, services, migrations, seeders, jobs, and listeners in `Register`, and never import `app/modules` (the registry imports them, not the reverse).
+- Module migrations always run so their tables exist; activating or deactivating a module per school only gates runtime access and must be enforced in the backend, never only by hiding UI.
+- Module page components live in `resources/js/modules/<key>/pages/` and render by component name `Module/Path` (for example `Academics/Classes/Index`). The Inertia resolver checks core `resources/js/pages/` first, then the module namespace.
 - Check the installed framework docs first. Never guess Laravel for Go APIs from Laravel PHP or other Go frameworks—use the `writing-laravel-go-apps` skill to locate and read the exact Markdown docs for the installed `go.laravel.com` version.
 - Check sibling files before adding new code and match the application's existing patterns. Be disciplined about creating new folders—organize cleanly by domain, keep a model's authorization policy alongside the model (or in `policies/` if the project uses one), and group small sets of events or listeners together rather than splitting every type into its own file.
 - Keep handlers lean and resource-oriented, using standard CRUD actions (`Index`, `Show`, `Create`, `Store`, `Edit`, `Update`, `Destroy`). When an operation doesn't fit those verbs, create a focused sub-resource handler package rather than adding custom verb functions to an existing resource.
