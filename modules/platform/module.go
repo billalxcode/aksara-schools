@@ -28,6 +28,7 @@ func (*Module) Metadata() moduleapi.Metadata {
 		RouteNamePrefix:   "platform.",
 		FrontendNamespace: "platform",
 		DataPolicy:        moduleapi.DataBlocked,
+		PermissionKeys:    []string{PermissionSchoolUpdate},
 		Tables:            []string{"schools", "school_domains"},
 	}
 }
