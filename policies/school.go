@@ -29,6 +29,12 @@ func UpdateBranding(school *platformmodels.School) auth.Ability[appmodels.User] 
 	return schoolAbility(platform.PermissionBrandingUpdate, school)
 }
 
+// ManageDomains allows a member with the domain permission to manage the
+// domains of the school in their tenant context.
+func ManageDomains(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(platform.PermissionDomainsManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
