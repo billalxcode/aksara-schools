@@ -14,8 +14,19 @@ import (
 // UpdateSchool allows a member with the update permission to edit the profile
 // of the school in their tenant context.
 func UpdateSchool(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(platform.PermissionSchoolUpdate, school)
+}
+
+// UpdateSettings allows a member with the settings permission to change the
+// settings of the school in their tenant context.
+func UpdateSettings(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(platform.PermissionSettingsUpdate, school)
+}
+
+// schoolAbility requires permission and that school is the tenant of ctx.
+func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
-		if err := identity.Authorize(ctx, platform.PermissionSchoolUpdate); err != nil {
+		if err := identity.Authorize(ctx, permission); err != nil {
 			return err
 		}
 

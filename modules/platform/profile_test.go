@@ -149,7 +149,7 @@ func TestUpdateSchoolProfileKeepsIdentity(t *testing.T) {
 func TestUpdateSchoolPolicy(t *testing.T) {
 	client := testkit.New(t)
 	school := client.Create(platformfactories.School)
-	ctx := permittedContext(t, client, school)
+	ctx := permittedContext(t, client, school, platform.PermissionSchoolUpdate)
 
 	allowed, err := auth.Can(ctx, policies.UpdateSchool(&school))
 	if err != nil || !allowed {
@@ -174,7 +174,7 @@ func TestUpdateSchoolPolicyForOtherSchool(t *testing.T) {
 	client := testkit.New(t)
 	school := client.Create(platformfactories.School)
 	other := client.Create(platformfactories.School)
-	ctx := permittedContext(t, client, school)
+	ctx := permittedContext(t, client, school, platform.PermissionSchoolUpdate)
 
 	allowed, err := auth.Can(ctx, policies.UpdateSchool(&other))
 	if err != nil || allowed {
@@ -184,12 +184,12 @@ func TestUpdateSchoolPolicyForOtherSchool(t *testing.T) {
 
 // permittedContext gives the context school's member the profile update
 // permission.
-func permittedContext(t *testing.T, client *laraveltest.Client, school platformmodels.School) context.Context {
+func permittedContext(t *testing.T, client *laraveltest.Client, school platformmodels.School, key string) context.Context {
 	t.Helper()
 
 	user := client.Create(corefactories.User)
 	permission := client.Create(identityfactories.Permission, func(permission *identitymodels.Permission) {
-		permission.Key = platform.PermissionSchoolUpdate
+		permission.Key = key
 	})
 	role := client.Create(identityfactories.Role.For("school", school))
 	client.Create(identityfactories.RolePermission.For("role", role).For("permission", permission))
