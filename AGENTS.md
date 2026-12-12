@@ -38,6 +38,7 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 
 Load the relevant skill under `.agents/skills/` when working on these areas:
 
+- `plane-workflow`: **Wajib** sebelum, sedang, dan sesudah setiap pekerjaan. Periksa Plane + konteks brainstorming, cari atau buat tugas, pecah tugas besar, gunakan format konsisten, update `In Progress` + `Done`, verifikasi.
 - `writing-laravel-go-apps` — Locating version-matched framework docs, application structure, resource handlers, action functions, and Go style.
 - `database-and-models` — Models, queries, relationships, forward-only migrations, schema builder, and factories.
 - `validation-and-input` — Typed request bodies (`r.Validate`), query structs (`r.Query`), `validation.For` rules, and custom rules.

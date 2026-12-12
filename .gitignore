@@ -12,6 +12,7 @@
 /.zed
 /app
 /app.exe
+/.caches/tailadmin/
 /bootstrap/ssr
 /node_modules
 /public/build
