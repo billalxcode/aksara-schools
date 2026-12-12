@@ -7,4 +7,6 @@ var All = []db.Migration{
 	{Name: "2026_12_12_000110_create_school_domains_table", Run: createSchoolDomainsTable},
 	{Name: "2026_12_12_000300_platform_create_school_settings_table", Run: createSchoolSettingsTable},
 	{Name: "2026_12_12_000310_platform_create_platform_admins_table", Run: createPlatformAdminsTable},
+	{Name: "2026_12_12_000400_platform_create_plans_table", Run: createPlansTable},
+	{Name: "2026_12_12_000410_platform_create_school_subscriptions_table", Run: createSchoolSubscriptionsTable},
 }
