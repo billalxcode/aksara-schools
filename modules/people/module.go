@@ -28,8 +28,8 @@ func (*Module) Metadata() moduleapi.Metadata {
 		RouteNamePrefix:   "people.",
 		FrontendNamespace: "people",
 		DataPolicy:        moduleapi.DataBlocked,
-		PermissionKeys:    []string{PermissionStudentsView, PermissionStudentsManage, PermissionAdmissionsManage, PermissionEnrollmentsManage, PermissionGuardiansView, PermissionGuardiansManage, PermissionTeachersView, PermissionTeachersManage},
-		Tables:            []string{"students", "admission_periods", "admission_applications", "enrollments", "guardians", "student_guardians", "teachers"},
+		PermissionKeys:    []string{PermissionStudentsView, PermissionStudentsManage, PermissionAdmissionsManage, PermissionEnrollmentsManage, PermissionGuardiansView, PermissionGuardiansManage, PermissionTeachersView, PermissionTeachersManage, PermissionStaffView, PermissionStaffManage},
+		Tables:            []string{"students", "admission_periods", "admission_applications", "enrollments", "guardians", "student_guardians", "teachers", "staff"},
 	}
 }
 
