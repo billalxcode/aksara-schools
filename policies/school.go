@@ -12,6 +12,7 @@ import (
 	"app/modules/documents"
 	"app/modules/identity"
 	"app/modules/learning"
+	"app/modules/operations"
 	"app/modules/people"
 	"app/modules/platform"
 	platformmodels "app/modules/platform/models"
@@ -305,6 +306,18 @@ func ViewStudentHealth(school *platformmodels.School) auth.Ability[appmodels.Use
 // student health records.
 func ManageStudentHealth(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(wellbeing.PermissionHealthManage, school)
+}
+
+// ViewLibrary allows a member with the view permission to read the school's
+// library.
+func ViewLibrary(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(operations.PermissionLibraryView, school)
+}
+
+// ManageLibrary allows a member with the manage permission to change the
+// school's library.
+func ManageLibrary(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(operations.PermissionLibraryManage, school)
 }
 
 // schoolAbility requires permission and that school is the tenant of ctx.
