@@ -416,6 +416,18 @@ func ManageCanteen(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(operations.PermissionCanteenManage, school)
 }
 
+// ViewTransportation allows a member with the view permission to read the
+// school's transport data.
+func ViewTransportation(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(operations.PermissionTransportationView, school)
+}
+
+// ManageTransportation allows a member with the manage permission to change
+// the school's transport data.
+func ManageTransportation(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(operations.PermissionTransportationManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
