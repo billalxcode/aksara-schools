@@ -246,6 +246,12 @@ func ManageAssessments(school *platformmodels.School) auth.Ability[appmodels.Use
 	return schoolAbility(learning.PermissionAssessmentsManage, school)
 }
 
+// ManageGrades allows a member with the grade permission to manage the
+// school's final grades.
+func ManageGrades(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(learning.PermissionGradesManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
