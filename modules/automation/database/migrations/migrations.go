@@ -3,6 +3,7 @@ package migrations
 import "go.laravel.com/db"
 
 var All = []db.Migration{
+	{Name: "2026_12_15_006900_automation_create_job_runs_table", Run: createJobRunsTable},
 	{Name: "2026_12_13_001200_automation_create_notifications_table", Run: createNotificationsTable},
 	{Name: "2026_12_13_001210_automation_create_notification_deliveries_table", Run: createNotificationDeliveriesTable},
 	{Name: "2026_12_13_001700_automation_create_search_documents_table", Run: createSearchDocumentsTable},
