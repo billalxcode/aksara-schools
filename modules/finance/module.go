@@ -28,8 +28,8 @@ func (*Module) Metadata() moduleapi.Metadata {
 		RouteNamePrefix:   "finance.",
 		FrontendNamespace: "finance",
 		DataPolicy:        moduleapi.DataBlocked,
-		PermissionKeys:    []string{PermissionInvoicesView, PermissionInvoicesManage, PermissionPaymentsView, PermissionPaymentsManage, PermissionScholarshipsView, PermissionScholarshipsManage, PermissionPayrollView, PermissionPayrollManage, PermissionExpensesView, PermissionExpensesManage},
-		Tables:            []string{"student_fee_types", "student_invoices", "student_invoice_lines", "student_payments", "student_receipts", "scholarship_programs", "scholarship_awards", "payroll_runs", "payroll_items", "vendors", "expenses"},
+		PermissionKeys:    []string{PermissionInvoicesView, PermissionInvoicesManage, PermissionPaymentsView, PermissionPaymentsManage, PermissionScholarshipsView, PermissionScholarshipsManage, PermissionPayrollView, PermissionPayrollManage, PermissionExpensesView, PermissionExpensesManage, PermissionAccountingView, PermissionAccountingManage},
+		Tables:            []string{"student_fee_types", "student_invoices", "student_invoice_lines", "student_payments", "student_receipts", "scholarship_programs", "scholarship_awards", "payroll_runs", "payroll_items", "vendors", "expenses", "accounting_accounts", "journal_entries", "journal_lines"},
 	}
 }
 

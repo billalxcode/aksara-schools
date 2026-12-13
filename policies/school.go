@@ -501,6 +501,18 @@ func ManageExpenses(school *platformmodels.School) auth.Ability[appmodels.User] 
 	return schoolAbility(finance.PermissionExpensesManage, school)
 }
 
+// ViewAccounting allows a member with the view permission to read the
+// school's journals.
+func ViewAccounting(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(finance.PermissionAccountingView, school)
+}
+
+// ManageAccounting allows a member with the manage permission to change the
+// school's journals.
+func ManageAccounting(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(finance.PermissionAccountingManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
