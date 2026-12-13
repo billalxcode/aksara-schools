@@ -209,6 +209,12 @@ func ManageTimetable(school *platformmodels.School) auth.Ability[appmodels.User]
 	return schoolAbility(scheduling.PermissionTimetableManage, school)
 }
 
+// ManageSubstitutes allows a member with the substitute permission to cover
+// schedule slots.
+func ManageSubstitutes(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(scheduling.PermissionSubstitutesManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {

@@ -28,8 +28,8 @@ func (*Module) Metadata() moduleapi.Metadata {
 		RouteNamePrefix:   "scheduling.",
 		FrontendNamespace: "scheduling",
 		DataPolicy:        moduleapi.DataBlocked,
-		PermissionKeys:    []string{PermissionTimetableManage},
-		Tables:            []string{"timetable_periods", "schedules"},
+		PermissionKeys:    []string{PermissionTimetableManage, PermissionSubstitutesManage},
+		Tables:            []string{"timetable_periods", "schedules", "substitute_assignments"},
 	}
 }
 

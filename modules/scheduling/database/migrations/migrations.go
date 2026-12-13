@@ -5,4 +5,5 @@ import "go.laravel.com/db"
 var All = []db.Migration{
 	{Name: "2026_12_13_003600_scheduling_create_timetable_periods_table", Run: createTimetablePeriodsTable},
 	{Name: "2026_12_13_003610_scheduling_create_schedules_table", Run: createSchedulesTable},
+	{Name: "2026_12_14_003700_scheduling_create_substitute_assignments_table", Run: createSubstituteAssignmentsTable},
 }
