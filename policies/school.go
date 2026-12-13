@@ -221,6 +221,12 @@ func ManageAttendance(school *platformmodels.School) auth.Ability[appmodels.User
 	return schoolAbility(scheduling.PermissionAttendanceManage, school)
 }
 
+// ManageLeave allows a member with the leave permission to manage leave
+// types and requests.
+func ManageLeave(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(scheduling.PermissionLeaveManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
