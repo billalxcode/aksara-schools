@@ -8,4 +8,7 @@ var All = []db.Migration{
 	{Name: "2026_12_14_004200_learning_create_learning_courses_table", Run: createLearningCoursesTable},
 	{Name: "2026_12_14_004210_learning_create_learning_lessons_table", Run: createLearningLessonsTable},
 	{Name: "2026_12_14_004220_learning_create_learning_progress_table", Run: createLearningProgressTable},
+	{Name: "2026_12_14_004300_learning_create_assessment_categories_table", Run: createAssessmentCategoriesTable},
+	{Name: "2026_12_14_004310_learning_create_assessments_table", Run: createAssessmentsTable},
+	{Name: "2026_12_14_004320_learning_create_assessment_scores_table", Run: createAssessmentScoresTable},
 }

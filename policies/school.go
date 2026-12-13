@@ -240,6 +240,12 @@ func ManageLearning(school *platformmodels.School) auth.Ability[appmodels.User] 
 	return schoolAbility(learning.PermissionLearningManage, school)
 }
 
+// ManageAssessments allows a member with the assessment permission to manage
+// the school's assessments and scores.
+func ManageAssessments(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(learning.PermissionAssessmentsManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
