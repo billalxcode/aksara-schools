@@ -234,6 +234,12 @@ func ManageAssignments(school *platformmodels.School) auth.Ability[appmodels.Use
 	return schoolAbility(learning.PermissionAssignmentsManage, school)
 }
 
+// ManageLearning allows a member with the learning permission to manage the
+// school's courses and lessons.
+func ManageLearning(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(learning.PermissionLearningManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {

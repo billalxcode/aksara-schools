@@ -5,4 +5,7 @@ import "go.laravel.com/db"
 var All = []db.Migration{
 	{Name: "2026_12_14_004100_learning_create_assignments_table", Run: createAssignmentsTable},
 	{Name: "2026_12_14_004110_learning_create_assignment_submissions_table", Run: createAssignmentSubmissionsTable},
+	{Name: "2026_12_14_004200_learning_create_learning_courses_table", Run: createLearningCoursesTable},
+	{Name: "2026_12_14_004210_learning_create_learning_lessons_table", Run: createLearningLessonsTable},
+	{Name: "2026_12_14_004220_learning_create_learning_progress_table", Run: createLearningProgressTable},
 }
