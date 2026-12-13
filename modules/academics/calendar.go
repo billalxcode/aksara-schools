@@ -156,6 +156,13 @@ func Events(ctx context.Context, from, to time.Time) ([]models.CalendarEvent, er
 		Get(ctx)
 }
 
+// ValidateEvent reports whether in describes a valid event without saving it.
+func ValidateEvent(in EventInput) error {
+	_, err := validateEvent(in)
+
+	return err
+}
+
 func validateEvent(in EventInput) (models.CalendarEvent, error) {
 	var event models.CalendarEvent
 

@@ -24,7 +24,7 @@ func (*Module) Metadata() moduleapi.Metadata {
 		Version:           "1",
 		Tier:              moduleapi.TierPlatformService,
 		Required:          true,
-		Dependencies:      []string{"platform", "identity", "documents"},
+		Dependencies:      []string{"platform", "identity", "documents", "academics"},
 		RouteNamePrefix:   "automation.",
 		FrontendNamespace: "automation",
 		DataPolicy:        moduleapi.DataBlocked,
