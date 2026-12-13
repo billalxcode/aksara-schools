@@ -4,4 +4,6 @@ import "go.laravel.com/db"
 
 var All = []db.Migration{
 	{Name: "2026_12_13_002900_people_create_students_table", Run: createStudentsTable},
+	{Name: "2026_12_13_003000_people_create_admission_periods_table", Run: createAdmissionPeriodsTable},
+	{Name: "2026_12_13_003010_people_create_admission_applications_table", Run: createAdmissionApplicationsTable},
 }
