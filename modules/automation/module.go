@@ -28,7 +28,8 @@ func (*Module) Metadata() moduleapi.Metadata {
 		RouteNamePrefix:   "automation.",
 		FrontendNamespace: "automation",
 		DataPolicy:        moduleapi.DataBlocked,
-		Tables:            []string{"notifications", "notification_deliveries", "search_documents"},
+		PermissionKeys:    []string{PermissionIntegrationsManage},
+		Tables:            []string{"notifications", "notification_deliveries", "search_documents", "school_integrations"},
 	}
 }
 

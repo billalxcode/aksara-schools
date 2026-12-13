@@ -7,6 +7,7 @@ import (
 
 	appmodels "app/models"
 	"app/modules/academics"
+	"app/modules/automation"
 	"app/modules/communication"
 	"app/modules/documents"
 	"app/modules/identity"
@@ -78,6 +79,12 @@ func ManageFile(school *platformmodels.School) auth.Ability[appmodels.User] {
 // school's calendar events.
 func ManageCalendar(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(academics.PermissionCalendarManage, school)
+}
+
+// ManageIntegrations allows a member with the integration permission to
+// read and change the school's integrations.
+func ManageIntegrations(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(automation.PermissionIntegrationsManage, school)
 }
 
 // schoolAbility requires permission and that school is the tenant of ctx.
