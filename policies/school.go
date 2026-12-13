@@ -172,6 +172,18 @@ func ManageGuardians(school *platformmodels.School) auth.Ability[appmodels.User]
 	return schoolAbility(people.PermissionGuardiansManage, school)
 }
 
+// ViewTeachers allows a member with the view permission to read the school's
+// teachers.
+func ViewTeachers(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(people.PermissionTeachersView, school)
+}
+
+// ManageTeachers allows a member with the manage permission to change the
+// school's teachers.
+func ManageTeachers(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(people.PermissionTeachersManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {

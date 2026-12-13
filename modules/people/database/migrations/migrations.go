@@ -9,4 +9,5 @@ var All = []db.Migration{
 	{Name: "2026_12_13_003100_people_create_enrollments_table", Run: createEnrollmentsTable},
 	{Name: "2026_12_13_003200_people_create_guardians_table", Run: createGuardiansTable},
 	{Name: "2026_12_13_003210_people_create_student_guardians_table", Run: createStudentGuardiansTable},
+	{Name: "2026_12_13_003300_people_create_teachers_table", Run: createTeachersTable},
 }
