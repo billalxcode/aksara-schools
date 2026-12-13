@@ -3,6 +3,8 @@ package migrations
 import "go.laravel.com/db"
 
 var All = []db.Migration{
+	{Name: "2026_12_15_006100_operations_create_hostel_rooms_table", Run: createHostelRoomsTable},
+	{Name: "2026_12_15_006110_operations_create_hostel_residents_table", Run: createHostelResidentsTable},
 	{Name: "2026_12_14_006000_operations_create_transport_routes_table", Run: createTransportRoutesTable},
 	{Name: "2026_12_14_006010_operations_create_transport_stops_table", Run: createTransportStopsTable},
 	{Name: "2026_12_14_006020_operations_create_transport_members_table", Run: createTransportMembersTable},
