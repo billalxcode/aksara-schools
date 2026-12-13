@@ -477,6 +477,18 @@ func ManageScholarships(school *platformmodels.School) auth.Ability[appmodels.Us
 	return schoolAbility(finance.PermissionScholarshipsManage, school)
 }
 
+// ViewPayroll allows a member with the view permission to read the
+// school's payroll.
+func ViewPayroll(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(finance.PermissionPayrollView, school)
+}
+
+// ManagePayroll allows a member with the manage permission to change the
+// school's payroll.
+func ManagePayroll(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(finance.PermissionPayrollManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
