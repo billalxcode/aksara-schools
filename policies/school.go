@@ -99,6 +99,12 @@ func ManageCustomFields(school *platformmodels.School) auth.Ability[appmodels.Us
 	return schoolAbility(automation.PermissionCustomFieldsManage, school)
 }
 
+// ManageTemplates allows a member with the template permission to manage the
+// school's document templates and generate documents.
+func ManageTemplates(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(documents.PermissionTemplatesManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
