@@ -87,6 +87,12 @@ func ManageIntegrations(school *platformmodels.School) auth.Ability[appmodels.Us
 	return schoolAbility(automation.PermissionIntegrationsManage, school)
 }
 
+// ManageAutomation allows a member with the automation permission to manage
+// the school's automation rules.
+func ManageAutomation(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(automation.PermissionRulesManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
