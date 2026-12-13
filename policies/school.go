@@ -6,6 +6,7 @@ import (
 	"go.laravel.com/auth"
 
 	appmodels "app/models"
+	"app/modules/communication"
 	"app/modules/identity"
 	"app/modules/platform"
 	platformmodels "app/modules/platform/models"
@@ -51,6 +52,12 @@ func ViewAudit(school *platformmodels.School) auth.Ability[appmodels.User] {
 // the school's backups.
 func ManageBackups(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(platform.PermissionBackupsManage, school)
+}
+
+// ManageAnnouncements allows a member with the announcement permission to
+// create and publish the school's announcements.
+func ManageAnnouncements(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(communication.PermissionAnnouncementsManage, school)
 }
 
 // schoolAbility requires permission and that school is the tenant of ctx.

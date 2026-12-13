@@ -6,4 +6,6 @@ var All = []db.Migration{
 	{Name: "2026_12_13_001300_communication_create_conversations_table", Run: createConversationsTable},
 	{Name: "2026_12_13_001310_communication_create_conversation_members_table", Run: createConversationMembersTable},
 	{Name: "2026_12_13_001320_communication_create_messages_table", Run: createMessagesTable},
+	{Name: "2026_12_13_001400_communication_create_announcements_table", Run: createAnnouncementsTable},
+	{Name: "2026_12_13_001410_communication_create_announcement_recipients_table", Run: createAnnouncementRecipientsTable},
 }
