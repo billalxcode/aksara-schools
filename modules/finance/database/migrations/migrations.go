@@ -12,4 +12,6 @@ var All = []db.Migration{
 	{Name: "2026_12_15_006410_finance_create_scholarship_awards_table", Run: createScholarshipAwardsTable},
 	{Name: "2026_12_15_006500_finance_create_payroll_runs_table", Run: createPayrollRunsTable},
 	{Name: "2026_12_15_006510_finance_create_payroll_items_table", Run: createPayrollItemsTable},
+	{Name: "2026_12_15_006600_finance_create_vendors_table", Run: createVendorsTable},
+	{Name: "2026_12_15_006610_finance_create_expenses_table", Run: createExpensesTable},
 }
