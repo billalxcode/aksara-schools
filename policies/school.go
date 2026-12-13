@@ -123,6 +123,12 @@ func ManageCurriculum(school *platformmodels.School) auth.Ability[appmodels.User
 	return schoolAbility(academics.PermissionCurriculumManage, school)
 }
 
+// ManageSubjects allows a member with the subject permission to manage the
+// school's subjects.
+func ManageSubjects(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(academics.PermissionSubjectsManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
