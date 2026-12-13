@@ -28,6 +28,8 @@ func (*Module) Metadata() moduleapi.Metadata {
 		RouteNamePrefix:   "documents.",
 		FrontendNamespace: "documents",
 		DataPolicy:        moduleapi.DataBlocked,
+		PermissionKeys:    []string{PermissionFilesView, PermissionFilesManage},
+		Tables:            []string{"files"},
 	}
 }
 

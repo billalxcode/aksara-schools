@@ -7,6 +7,7 @@ import (
 
 	appmodels "app/models"
 	"app/modules/communication"
+	"app/modules/documents"
 	"app/modules/identity"
 	"app/modules/platform"
 	platformmodels "app/modules/platform/models"
@@ -58,6 +59,18 @@ func ManageBackups(school *platformmodels.School) auth.Ability[appmodels.User] {
 // create and publish the school's announcements.
 func ManageAnnouncements(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(communication.PermissionAnnouncementsManage, school)
+}
+
+// ViewFile allows a member with the view permission to read the school's
+// files.
+func ViewFile(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(documents.PermissionFilesView, school)
+}
+
+// ManageFile allows a member with the manage permission to store and delete
+// the school's files.
+func ManageFile(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(documents.PermissionFilesManage, school)
 }
 
 // schoolAbility requires permission and that school is the tenant of ctx.
