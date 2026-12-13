@@ -252,6 +252,12 @@ func ManageGrades(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(learning.PermissionGradesManage, school)
 }
 
+// ManageReportCards allows a member with the report card permission to
+// generate and publish the school's report cards.
+func ManageReportCards(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(learning.PermissionReportCardsManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
