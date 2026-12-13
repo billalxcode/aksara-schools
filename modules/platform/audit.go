@@ -203,6 +203,17 @@ func AuditLogs(ctx context.Context, filter AuditFilter) ([]models.AuditLog, erro
 	return query.OrderByDesc("id").Limit(limit).Get(ctx)
 }
 
+// RedactJSON normalizes value through JSON and masks sensitive keys. Other
+// modules use it for payloads they store or log.
+func RedactJSON(value any) (any, error) {
+	normalized, err := normalizeAuditValue(value)
+	if err != nil {
+		return nil, err
+	}
+
+	return redactAuditValue(normalized), nil
+}
+
 func normalizeAuditValue(value any) (any, error) {
 	if value == nil {
 		return nil, nil
