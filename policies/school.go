@@ -11,6 +11,7 @@ import (
 	"app/modules/communication"
 	"app/modules/documents"
 	"app/modules/identity"
+	"app/modules/people"
 	"app/modules/platform"
 	platformmodels "app/modules/platform/models"
 )
@@ -133,6 +134,18 @@ func ManageSubjects(school *platformmodels.School) auth.Ability[appmodels.User] 
 // school's classes.
 func ManageClasses(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(academics.PermissionClassesManage, school)
+}
+
+// ViewStudents allows a member with the view permission to read the school's
+// students.
+func ViewStudents(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(people.PermissionStudentsView, school)
+}
+
+// ManageStudents allows a member with the manage permission to change the
+// school's students.
+func ManageStudents(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(people.PermissionStudentsManage, school)
 }
 
 // schoolAbility requires permission and that school is the tenant of ctx.
