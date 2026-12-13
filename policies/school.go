@@ -320,6 +320,18 @@ func ManageLibrary(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(operations.PermissionLibraryManage, school)
 }
 
+// ViewExtracurricular allows a member with the view permission to read the
+// school's activities.
+func ViewExtracurricular(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(operations.PermissionExtracurricularView, school)
+}
+
+// ManageExtracurricular allows a member with the manage permission to change
+// the school's activities and memberships.
+func ManageExtracurricular(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(operations.PermissionExtracurricularManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {

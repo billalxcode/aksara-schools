@@ -6,4 +6,6 @@ var All = []db.Migration{
 	{Name: "2026_12_14_005100_operations_create_library_books_table", Run: createLibraryBooksTable},
 	{Name: "2026_12_14_005110_operations_create_library_copies_table", Run: createLibraryCopiesTable},
 	{Name: "2026_12_14_005120_operations_create_library_loans_table", Run: createLibraryLoansTable},
+	{Name: "2026_12_14_005200_operations_create_extracurriculars_table", Run: createExtracurricularsTable},
+	{Name: "2026_12_14_005210_operations_create_extracurricular_members_table", Run: createExtracurricularMembersTable},
 }
