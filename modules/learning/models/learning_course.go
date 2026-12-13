@@ -40,5 +40,5 @@ type LearningCourse struct {
 	Teacher      *peoplemodels.Teacher         `json:"teacher,omitzero" model:"belongs_to"`
 	AcademicYear *academicsmodels.AcademicYear `json:"academic_year,omitzero" model:"belongs_to"`
 	Term         *academicsmodels.Term         `json:"term,omitzero" model:"belongs_to"`
-	Lessons      []LearningLesson              `json:"lessons,omitzero" model:"has_many"`
+	Lessons      []LearningLesson              `json:"lessons,omitzero" model:"has_many,foreign_key=course_id"`
 }

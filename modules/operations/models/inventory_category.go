@@ -16,5 +16,5 @@ type InventoryCategory struct {
 	UpdatedAt time.Time `json:"updated_at"`
 
 	School *platformmodels.School `json:"school,omitzero" model:"belongs_to"`
-	Items  []InventoryItem        `json:"items,omitzero" model:"has_many"`
+	Items  []InventoryItem        `json:"items,omitzero" model:"has_many,foreign_key=category_id"`
 }

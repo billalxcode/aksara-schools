@@ -36,5 +36,5 @@ type PromotionBatch struct {
 	School    *platformmodels.School        `json:"school,omitzero" model:"belongs_to"`
 	FromYear  *academicsmodels.AcademicYear `json:"from_year,omitzero" model:"belongs_to,foreign_key=from_academic_year_id"`
 	ToYear    *academicsmodels.AcademicYear `json:"to_year,omitzero" model:"belongs_to,foreign_key=to_academic_year_id"`
-	Decisions []PromotionDecision           `json:"decisions,omitzero" model:"has_many"`
+	Decisions []PromotionDecision           `json:"decisions,omitzero" model:"has_many,foreign_key=batch_id"`
 }

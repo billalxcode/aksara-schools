@@ -19,5 +19,5 @@ type CanteenProduct struct {
 	UpdatedAt time.Time       `json:"updated_at"`
 
 	School *platformmodels.School `json:"school,omitzero" model:"belongs_to"`
-	Sales  []CanteenSale          `json:"sales,omitzero" model:"has_many"`
+	Sales  []CanteenSale          `json:"sales,omitzero" model:"has_many,foreign_key=product_id"`
 }

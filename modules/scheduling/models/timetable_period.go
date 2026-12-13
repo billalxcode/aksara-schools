@@ -20,5 +20,5 @@ type TimetablePeriod struct {
 	UpdatedAt      time.Time `json:"updated_at"`
 
 	School    *platformmodels.School `json:"school,omitzero" model:"belongs_to"`
-	Schedules []Schedule             `json:"schedules,omitzero" model:"has_many"`
+	Schedules []Schedule             `json:"schedules,omitzero" model:"has_many,foreign_key=period_id"`
 }

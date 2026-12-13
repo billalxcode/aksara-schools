@@ -77,5 +77,5 @@ type CounselingCase struct {
 
 	Student   *peoplemodels.Student `json:"student,omitzero" model:"belongs_to"`
 	Counselor *peoplemodels.Teacher `json:"counselor,omitzero" model:"belongs_to"`
-	Sessions  []CounselingSession   `json:"sessions,omitzero" model:"has_many"`
+	Sessions  []CounselingSession   `json:"sessions,omitzero" model:"has_many,foreign_key=case_id"`
 }

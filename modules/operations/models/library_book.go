@@ -18,5 +18,5 @@ type LibraryBook struct {
 	UpdatedAt time.Time `json:"updated_at"`
 
 	School *platformmodels.School `json:"school,omitzero" model:"belongs_to"`
-	Copies []LibraryCopy          `json:"copies,omitzero" model:"has_many"`
+	Copies []LibraryCopy          `json:"copies,omitzero" model:"has_many,foreign_key=book_id"`
 }

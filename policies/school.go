@@ -10,6 +10,7 @@ import (
 	"app/modules/automation"
 	"app/modules/communication"
 	"app/modules/documents"
+	"app/modules/finance"
 	"app/modules/identity"
 	"app/modules/learning"
 	"app/modules/operations"
@@ -438,6 +439,18 @@ func ViewHostel(school *platformmodels.School) auth.Ability[appmodels.User] {
 // school's hostel data.
 func ManageHostel(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(operations.PermissionHostelManage, school)
+}
+
+// ViewInvoices allows a member with the view permission to read the
+// school's student invoices.
+func ViewInvoices(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(finance.PermissionInvoicesView, school)
+}
+
+// ManageInvoices allows a member with the manage permission to change the
+// school's student invoices.
+func ManageInvoices(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(finance.PermissionInvoicesManage, school)
 }
 
 // schoolAbility requires permission and that school is the tenant of ctx.

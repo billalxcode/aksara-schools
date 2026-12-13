@@ -25,5 +25,5 @@ type LibraryCopy struct {
 	UpdatedAt time.Time  `json:"updated_at"`
 
 	Book  *LibraryBook  `json:"book,omitzero" model:"belongs_to"`
-	Loans []LibraryLoan `json:"loans,omitzero" model:"has_many"`
+	Loans []LibraryLoan `json:"loans,omitzero" model:"has_many,foreign_key=copy_id"`
 }

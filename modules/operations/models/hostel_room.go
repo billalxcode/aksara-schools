@@ -33,5 +33,5 @@ type HostelRoom struct {
 	UpdatedAt time.Time    `json:"updated_at"`
 
 	School    *platformmodels.School `json:"school,omitzero" model:"belongs_to"`
-	Residents []HostelResident       `json:"residents,omitzero" model:"has_many"`
+	Residents []HostelResident       `json:"residents,omitzero" model:"has_many,foreign_key=room_id"`
 }

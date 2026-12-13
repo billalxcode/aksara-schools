@@ -35,5 +35,5 @@ type SchoolEvent struct {
 
 	School        *platformmodels.School `json:"school,omitzero" model:"belongs_to"`
 	Creator       *appmodels.User        `json:"creator,omitzero" model:"belongs_to,foreign_key=created_by"`
-	Registrations []EventRegistration    `json:"registrations,omitzero" model:"has_many"`
+	Registrations []EventRegistration    `json:"registrations,omitzero" model:"has_many,foreign_key=event_id"`
 }

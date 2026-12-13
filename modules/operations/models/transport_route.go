@@ -18,6 +18,6 @@ type TransportRoute struct {
 	UpdatedAt   time.Time `json:"updated_at"`
 
 	School  *platformmodels.School `json:"school,omitzero" model:"belongs_to"`
-	Stops   []TransportStop        `json:"stops,omitzero" model:"has_many"`
-	Members []TransportMember      `json:"members,omitzero" model:"has_many"`
+	Stops   []TransportStop        `json:"stops,omitzero" model:"has_many,foreign_key=route_id"`
+	Members []TransportMember      `json:"members,omitzero" model:"has_many,foreign_key=route_id"`
 }

@@ -28,5 +28,5 @@ type InventoryItem struct {
 	UpdatedAt       time.Time          `json:"updated_at"`
 
 	Category  *InventoryCategory  `json:"category,omitzero" model:"belongs_to"`
-	Movements []InventoryMovement `json:"movements,omitzero" model:"has_many"`
+	Movements []InventoryMovement `json:"movements,omitzero" model:"has_many,foreign_key=item_id"`
 }

@@ -2,4 +2,8 @@ package migrations
 
 import "go.laravel.com/db"
 
-var All []db.Migration
+var All = []db.Migration{
+	{Name: "2026_12_15_006200_finance_create_student_fee_types_table", Run: createStudentFeeTypesTable},
+	{Name: "2026_12_15_006210_finance_create_student_invoices_table", Run: createStudentInvoicesTable},
+	{Name: "2026_12_15_006220_finance_create_student_invoice_lines_table", Run: createStudentInvoiceLinesTable},
+}
