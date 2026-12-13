@@ -404,6 +404,18 @@ func ManageInventory(school *platformmodels.School) auth.Ability[appmodels.User]
 	return schoolAbility(operations.PermissionInventoryManage, school)
 }
 
+// ViewCanteen allows a member with the view permission to read the school's
+// canteen data.
+func ViewCanteen(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(operations.PermissionCanteenView, school)
+}
+
+// ManageCanteen allows a member with the manage permission to change the
+// school's canteen data.
+func ManageCanteen(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(operations.PermissionCanteenManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
