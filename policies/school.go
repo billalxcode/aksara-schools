@@ -270,6 +270,18 @@ func ManagePromotions(school *platformmodels.School) auth.Ability[appmodels.User
 	return schoolAbility(people.PermissionPromotionsManage, school)
 }
 
+// ViewDiscipline allows a member with the view permission to read the
+// school's discipline records.
+func ViewDiscipline(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(people.PermissionDisciplineView, school)
+}
+
+// ManageDiscipline allows a member with the manage permission to record and
+// resolve incidents.
+func ManageDiscipline(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(people.PermissionDisciplineManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
