@@ -380,6 +380,18 @@ func ManageAlumni(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(people.PermissionAlumniManage, school)
 }
 
+// ViewFacilities allows a member with the view permission to read the
+// school's facilities.
+func ViewFacilities(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(operations.PermissionFacilitiesView, school)
+}
+
+// ManageFacilities allows a member with the manage permission to change the
+// school's facilities and reservations.
+func ManageFacilities(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(operations.PermissionFacilitiesManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
