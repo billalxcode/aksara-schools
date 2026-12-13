@@ -215,6 +215,12 @@ func ManageSubstitutes(school *platformmodels.School) auth.Ability[appmodels.Use
 	return schoolAbility(scheduling.PermissionSubstitutesManage, school)
 }
 
+// ManageAttendance allows a member with the attendance permission to record
+// student attendance.
+func ManageAttendance(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(scheduling.PermissionAttendanceManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
