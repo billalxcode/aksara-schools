@@ -7,4 +7,6 @@ var All = []db.Migration{
 	{Name: "2026_12_13_003000_people_create_admission_periods_table", Run: createAdmissionPeriodsTable},
 	{Name: "2026_12_13_003010_people_create_admission_applications_table", Run: createAdmissionApplicationsTable},
 	{Name: "2026_12_13_003100_people_create_enrollments_table", Run: createEnrollmentsTable},
+	{Name: "2026_12_13_003200_people_create_guardians_table", Run: createGuardiansTable},
+	{Name: "2026_12_13_003210_people_create_student_guardians_table", Run: createStudentGuardiansTable},
 }
