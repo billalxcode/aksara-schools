@@ -105,6 +105,12 @@ func ManageTemplates(school *platformmodels.School) auth.Ability[appmodels.User]
 	return schoolAbility(documents.PermissionTemplatesManage, school)
 }
 
+// ManageSchoolStructure allows a member with the structure permission to
+// manage the school's grades, tracks, and departments.
+func ManageSchoolStructure(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(academics.PermissionStructureManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {

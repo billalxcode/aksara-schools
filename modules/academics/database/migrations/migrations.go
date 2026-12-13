@@ -4,4 +4,7 @@ import "go.laravel.com/db"
 
 var All = []db.Migration{
 	{Name: "2026_12_13_001600_academics_create_calendar_events_table", Run: createCalendarEventsTable},
+	{Name: "2026_12_13_002400_academics_create_grade_levels_table", Run: createGradeLevelsTable},
+	{Name: "2026_12_13_002410_academics_create_tracks_table", Run: createTracksTable},
+	{Name: "2026_12_13_002420_academics_create_departments_table", Run: createDepartmentsTable},
 }
