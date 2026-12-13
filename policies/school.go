@@ -332,6 +332,18 @@ func ManageExtracurricular(school *platformmodels.School) auth.Ability[appmodels
 	return schoolAbility(operations.PermissionExtracurricularManage, school)
 }
 
+// ViewEvents allows a member with the view permission to read the school's
+// events.
+func ViewEvents(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(communication.PermissionEventsView, school)
+}
+
+// ManageEvents allows a member with the manage permission to change the
+// school's events and registrations.
+func ManageEvents(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(communication.PermissionEventsManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
