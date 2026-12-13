@@ -28,6 +28,8 @@ func (*Module) Metadata() moduleapi.Metadata {
 		RouteNamePrefix:   "learning.",
 		FrontendNamespace: "learning",
 		DataPolicy:        moduleapi.DataBlocked,
+		PermissionKeys:    []string{PermissionAssignmentsManage},
+		Tables:            []string{"assignments", "assignment_submissions"},
 	}
 }
 

@@ -11,6 +11,7 @@ import (
 	"app/modules/communication"
 	"app/modules/documents"
 	"app/modules/identity"
+	"app/modules/learning"
 	"app/modules/people"
 	"app/modules/platform"
 	platformmodels "app/modules/platform/models"
@@ -225,6 +226,12 @@ func ManageAttendance(school *platformmodels.School) auth.Ability[appmodels.User
 // types and requests.
 func ManageLeave(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(scheduling.PermissionLeaveManage, school)
+}
+
+// ManageAssignments allows a member with the assignment permission to manage
+// the school's assignments.
+func ManageAssignments(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(learning.PermissionAssignmentsManage, school)
 }
 
 // schoolAbility requires permission and that school is the tenant of ctx.
