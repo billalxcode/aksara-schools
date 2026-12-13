@@ -368,6 +368,18 @@ func ManageCertificates(school *platformmodels.School) auth.Ability[appmodels.Us
 	return schoolAbility(learning.PermissionCertificatesManage, school)
 }
 
+// ViewAlumni allows a member with the view permission to read the school's
+// alumni.
+func ViewAlumni(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(people.PermissionAlumniView, school)
+}
+
+// ManageAlumni allows a member with the manage permission to change the
+// school's alumni.
+func ManageAlumni(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(people.PermissionAlumniManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
