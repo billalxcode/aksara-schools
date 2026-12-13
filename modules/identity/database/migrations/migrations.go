@@ -10,4 +10,5 @@ var All = []db.Migration{
 	{Name: "2026_12_12_000230_identity_add_role_foreign_key_to_school_memberships", Run: addRoleForeignKeyToSchoolMemberships},
 	{Name: "2026_12_13_001000_identity_create_consents_table", Run: createConsentsTable},
 	{Name: "2026_12_13_001800_identity_create_api_tokens_table", Run: createAPITokensTable},
+	{Name: "2026_12_15_006800_identity_create_user_preferences_table", Run: createUserPreferencesTable},
 }
