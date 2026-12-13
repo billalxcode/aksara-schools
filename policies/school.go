@@ -6,6 +6,7 @@ import (
 	"go.laravel.com/auth"
 
 	appmodels "app/models"
+	"app/modules/academics"
 	"app/modules/communication"
 	"app/modules/documents"
 	"app/modules/identity"
@@ -71,6 +72,12 @@ func ViewFile(school *platformmodels.School) auth.Ability[appmodels.User] {
 // the school's files.
 func ManageFile(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(documents.PermissionFilesManage, school)
+}
+
+// ManageCalendar allows a member with the calendar permission to manage the
+// school's calendar events.
+func ManageCalendar(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(academics.PermissionCalendarManage, school)
 }
 
 // schoolAbility requires permission and that school is the tenant of ctx.

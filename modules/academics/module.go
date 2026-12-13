@@ -28,6 +28,8 @@ func (*Module) Metadata() moduleapi.Metadata {
 		RouteNamePrefix:   "academics.",
 		FrontendNamespace: "academics",
 		DataPolicy:        moduleapi.DataBlocked,
+		PermissionKeys:    []string{PermissionCalendarManage},
+		Tables:            []string{"calendar_events"},
 	}
 }
 
