@@ -16,6 +16,7 @@ import (
 	"app/modules/platform"
 	platformmodels "app/modules/platform/models"
 	"app/modules/scheduling"
+	"app/modules/wellbeing"
 )
 
 // UpdateSchool allows a member with the update permission to edit the profile
@@ -280,6 +281,18 @@ func ViewDiscipline(school *platformmodels.School) auth.Ability[appmodels.User] 
 // resolve incidents.
 func ManageDiscipline(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(people.PermissionDisciplineManage, school)
+}
+
+// ViewCounseling allows a member with the view permission to read the
+// school's counseling records.
+func ViewCounseling(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(wellbeing.PermissionCounselingView, school)
+}
+
+// ManageCounseling allows a member with the manage permission to change the
+// school's counseling records.
+func ManageCounseling(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(wellbeing.PermissionCounselingManage, school)
 }
 
 // schoolAbility requires permission and that school is the tenant of ctx.
