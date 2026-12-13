@@ -29,7 +29,7 @@ func (*Module) Metadata() moduleapi.Metadata {
 		FrontendNamespace: "scheduling",
 		DataPolicy:        moduleapi.DataBlocked,
 		PermissionKeys:    []string{PermissionTimetableManage, PermissionSubstitutesManage, PermissionAttendanceManage},
-		Tables:            []string{"timetable_periods", "schedules", "substitute_assignments", "attendance_records"},
+		Tables:            []string{"timetable_periods", "schedules", "substitute_assignments", "attendance_records", "employee_attendances"},
 	}
 }
 
