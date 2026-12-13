@@ -111,6 +111,12 @@ func ManageSchoolStructure(school *platformmodels.School) auth.Ability[appmodels
 	return schoolAbility(academics.PermissionStructureManage, school)
 }
 
+// ManageAcademicYears allows a member with the period permission to manage
+// the school's academic years and semesters.
+func ManageAcademicYears(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(academics.PermissionAcademicYearsManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
