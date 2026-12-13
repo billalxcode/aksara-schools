@@ -14,6 +14,7 @@ import (
 	"app/modules/people"
 	"app/modules/platform"
 	platformmodels "app/modules/platform/models"
+	"app/modules/scheduling"
 )
 
 // UpdateSchool allows a member with the update permission to edit the profile
@@ -200,6 +201,12 @@ func ManageStaff(school *platformmodels.School) auth.Ability[appmodels.User] {
 // assign teachers to classes and subjects.
 func ManageTeacherAssignments(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(people.PermissionTeacherAssignmentsManage, school)
+}
+
+// ManageTimetable allows a member with the timetable permission to manage
+// the school's periods and schedule.
+func ManageTimetable(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(scheduling.PermissionTimetableManage, school)
 }
 
 // schoolAbility requires permission and that school is the tenant of ctx.
