@@ -33,7 +33,7 @@ type Conversation struct {
 	UpdatedAt     time.Time        `json:"updated_at"`
 
 	School   *platformmodels.School `json:"school,omitzero" model:"belongs_to"`
-	Creator  *appmodels.User        `json:"creator,omitzero" model:"belongs_to"`
+	Creator  *appmodels.User        `json:"creator,omitzero" model:"belongs_to,foreign_key=created_by"`
 	Members  []ConversationMember   `json:"members,omitzero" model:"has_many"`
 	Messages []Message              `json:"messages,omitzero" model:"has_many"`
 }
