@@ -14,4 +14,6 @@ var All = []db.Migration{
 	{Name: "2026_12_14_004400_learning_create_grade_entries_table", Run: createGradeEntriesTable},
 	{Name: "2026_12_14_004500_learning_create_report_cards_table", Run: createReportCardsTable},
 	{Name: "2026_12_14_004510_learning_create_report_card_lines_table", Run: createReportCardLinesTable},
+	{Name: "2026_12_14_004600_learning_create_transcripts_table", Run: createTranscriptsTable},
+	{Name: "2026_12_14_004610_learning_create_transcript_lines_table", Run: createTranscriptLinesTable},
 }
