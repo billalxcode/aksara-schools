@@ -93,6 +93,12 @@ func ManageAutomation(school *platformmodels.School) auth.Ability[appmodels.User
 	return schoolAbility(automation.PermissionRulesManage, school)
 }
 
+// ManageCustomFields allows a member with the custom field permission to
+// manage the school's field definitions and values.
+func ManageCustomFields(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(automation.PermissionCustomFieldsManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {

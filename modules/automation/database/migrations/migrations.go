@@ -8,4 +8,6 @@ var All = []db.Migration{
 	{Name: "2026_12_13_001700_automation_create_search_documents_table", Run: createSearchDocumentsTable},
 	{Name: "2026_12_13_001900_automation_create_school_integrations_table", Run: createSchoolIntegrationsTable},
 	{Name: "2026_12_13_002100_automation_create_automation_rules_table", Run: createAutomationRulesTable},
+	{Name: "2026_12_13_002200_automation_create_custom_field_definitions_table", Run: createCustomFieldDefinitionsTable},
+	{Name: "2026_12_13_002210_automation_create_custom_field_values_table", Run: createCustomFieldValuesTable},
 }
