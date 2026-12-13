@@ -453,6 +453,18 @@ func ManageInvoices(school *platformmodels.School) auth.Ability[appmodels.User] 
 	return schoolAbility(finance.PermissionInvoicesManage, school)
 }
 
+// ViewPayments allows a member with the view permission to read the
+// school's student payments.
+func ViewPayments(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(finance.PermissionPaymentsView, school)
+}
+
+// ManagePayments allows a member with the manage permission to record the
+// school's student payments.
+func ManagePayments(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(finance.PermissionPaymentsManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
