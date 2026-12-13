@@ -29,14 +29,14 @@ func (*Module) Metadata() moduleapi.Metadata {
 		FrontendNamespace: "platform",
 		DataPolicy:        moduleapi.DataBlocked,
 		PermissionKeys:    []string{PermissionSchoolUpdate, PermissionSettingsUpdate, PermissionBrandingUpdate, PermissionDomainsManage, PermissionLocalizationUpdate, PermissionAuditView},
-		Tables:            []string{"schools", "school_domains", "school_settings", "platform_admins", "plans", "school_subscriptions", "school_modules", "feature_flags", "school_branding", "audit_logs"},
+		Tables:            []string{"schools", "school_domains", "school_settings", "platform_admins", "plans", "school_subscriptions", "school_modules", "feature_flags", "school_branding", "audit_logs", "security_events"},
 	}
 }
 
 func (m *Module) Register(app *laravel.Registrar) error {
 	app.Middleware(func(m *laravel.Middleware) {
 		m.Replace(middleware.TrustHosts{Hosts: []string{"*"}})
-		m.Global.Append(ResolveTenant{})
+		m.Global.Append(ResolveTenant{}, SecurityHeaders{})
 	})
 	app.Services(m)
 	app.Migrations(migrations.All...)
