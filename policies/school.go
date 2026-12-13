@@ -47,6 +47,12 @@ func ViewAudit(school *platformmodels.School) auth.Ability[appmodels.User] {
 	return schoolAbility(platform.PermissionAuditView, school)
 }
 
+// ManageBackups allows a member with the backup permission to start and read
+// the school's backups.
+func ManageBackups(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(platform.PermissionBackupsManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
