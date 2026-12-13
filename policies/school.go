@@ -154,6 +154,12 @@ func ManageAdmissions(school *platformmodels.School) auth.Ability[appmodels.User
 	return schoolAbility(people.PermissionAdmissionsManage, school)
 }
 
+// ManageEnrollments allows a member with the enrollment permission to place,
+// transfer, and withdraw students.
+func ManageEnrollments(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(people.PermissionEnrollmentsManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
