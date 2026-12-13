@@ -30,7 +30,7 @@ func (*Module) Metadata() moduleapi.Metadata {
 		FrontendNamespace: "identity",
 		DataPolicy:        moduleapi.DataBlocked,
 		PermissionKeys:    permissions.Keys(),
-		Tables:            []string{"school_memberships", "roles", "permissions", "role_permissions"},
+		Tables:            []string{"school_memberships", "roles", "permissions", "role_permissions", "consents"},
 	}
 }
 

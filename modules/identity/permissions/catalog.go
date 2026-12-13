@@ -14,6 +14,7 @@ const (
 	RolesView         = "identity.roles.view"
 	RolesManage       = "identity.roles.manage"
 	PermissionsView   = "identity.permissions.view"
+	ConsentsManage    = "identity.consents.manage"
 )
 
 // All lists every permission the identity module declares. Seeder
@@ -24,6 +25,7 @@ var All = []Permission{
 	{Key: RolesView, Area: "users", Description: "Melihat role sekolah."},
 	{Key: RolesManage, Area: "users", Description: "Mengelola custom role dan pemetaan permission."},
 	{Key: PermissionsView, Area: "users", Description: "Melihat katalog permission."},
+	{Key: ConsentsManage, Area: "privacy", Description: "Mengelola consent privasi data."},
 }
 
 // Keys returns the catalog's keys in declaration order.
