@@ -28,8 +28,8 @@ func (*Module) Metadata() moduleapi.Metadata {
 		RouteNamePrefix:   "operations.",
 		FrontendNamespace: "operations",
 		DataPolicy:        moduleapi.DataBlocked,
-		PermissionKeys:    []string{PermissionLibraryView, PermissionLibraryManage, PermissionExtracurricularView, PermissionExtracurricularManage, PermissionFacilitiesView, PermissionFacilitiesManage},
-		Tables:            []string{"library_books", "library_copies", "library_loans", "extracurriculars", "extracurricular_members", "facilities", "facility_reservations"},
+		PermissionKeys:    []string{PermissionLibraryView, PermissionLibraryManage, PermissionExtracurricularView, PermissionExtracurricularManage, PermissionFacilitiesView, PermissionFacilitiesManage, PermissionInventoryView, PermissionInventoryManage},
+		Tables:            []string{"library_books", "library_copies", "library_loans", "extracurriculars", "extracurricular_members", "facilities", "facility_reservations", "inventory_categories", "inventory_items", "inventory_movements"},
 	}
 }
 

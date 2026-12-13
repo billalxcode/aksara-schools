@@ -3,6 +3,9 @@ package migrations
 import "go.laravel.com/db"
 
 var All = []db.Migration{
+	{Name: "2026_12_14_005800_operations_create_inventory_categories_table", Run: createInventoryCategoriesTable},
+	{Name: "2026_12_14_005810_operations_create_inventory_items_table", Run: createInventoryItemsTable},
+	{Name: "2026_12_14_005820_operations_create_inventory_movements_table", Run: createInventoryMovementsTable},
 	{Name: "2026_12_14_005700_operations_create_facilities_table", Run: createFacilitiesTable},
 	{Name: "2026_12_14_005710_operations_create_facility_reservations_table", Run: createFacilityReservationsTable},
 	{Name: "2026_12_14_005100_operations_create_library_books_table", Run: createLibraryBooksTable},

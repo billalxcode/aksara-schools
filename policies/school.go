@@ -392,6 +392,18 @@ func ManageFacilities(school *platformmodels.School) auth.Ability[appmodels.User
 	return schoolAbility(operations.PermissionFacilitiesManage, school)
 }
 
+// ViewInventory allows a member with the view permission to read the
+// school's inventory.
+func ViewInventory(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(operations.PermissionInventoryView, school)
+}
+
+// ManageInventory allows a member with the manage permission to change the
+// school's inventory.
+func ManageInventory(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(operations.PermissionInventoryManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
