@@ -356,6 +356,18 @@ func ManageMeetings(school *platformmodels.School) auth.Ability[appmodels.User] 
 	return schoolAbility(communication.PermissionMeetingsManage, school)
 }
 
+// ViewCertificates allows a member with the view permission to read the
+// school's certificates.
+func ViewCertificates(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(learning.PermissionCertificatesView, school)
+}
+
+// ManageCertificates allows a member with the manage permission to issue and
+// revoke certificates.
+func ManageCertificates(school *platformmodels.School) auth.Ability[appmodels.User] {
+	return schoolAbility(learning.PermissionCertificatesManage, school)
+}
+
 // schoolAbility requires permission and that school is the tenant of ctx.
 func schoolAbility(permission string, school *platformmodels.School) auth.Ability[appmodels.User] {
 	return func(ctx context.Context, _ *appmodels.User) error {
