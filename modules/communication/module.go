@@ -28,6 +28,7 @@ func (*Module) Metadata() moduleapi.Metadata {
 		RouteNamePrefix:   "communication.",
 		FrontendNamespace: "communication",
 		DataPolicy:        moduleapi.DataBlocked,
+		Tables:            []string{"conversations", "conversation_members", "messages"},
 	}
 }
 
