@@ -402,3 +402,38 @@ export interface JournalDetail {
     totals: { debit: string; credit: string };
     postedAt?: string;
 }
+
+export interface AnnouncementRow {
+    id: number;
+    title: string;
+    status: string;
+    pinned: boolean;
+    urgent: boolean;
+    publishedAt?: string;
+}
+
+export interface AnnouncementRecipientRow {
+    id: number;
+    name?: string;
+    read: boolean;
+    readAt?: string;
+}
+
+export interface AnnouncementDetail {
+    id: number;
+    title: string;
+    body: string;
+    status: string;
+    pinned: boolean;
+    urgent: boolean;
+    recipients: AnnouncementRecipientRow[];
+    readCount: number;
+    totalRecipients: number;
+    publishedAt?: string;
+}
+
+export interface MemberOption {
+    id: number;
+    name: string;
+    email: string;
+}
