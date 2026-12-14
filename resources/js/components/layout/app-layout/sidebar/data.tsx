@@ -57,6 +57,7 @@ export const navItems: NavItem[] = [
             { key: 'scholarships', label: 'Beasiswa', path: '/school/scholarships' },
             { key: 'payroll', label: 'Payroll', path: '/school/payroll' },
             { key: 'expenses', label: 'Pengeluaran', path: '/school/expenses' },
+            { key: 'accounting', label: 'Akuntansi', path: '/school/accounting' },
         ],
     },
     {

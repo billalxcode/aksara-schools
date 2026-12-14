@@ -367,3 +367,38 @@ export interface ExpenseRow {
     expenseDate: string;
     status: string;
 }
+
+export interface AccountRow {
+    id: number;
+    code: string;
+    name: string;
+    type: string;
+}
+
+export interface JournalRow {
+    id: number;
+    number?: string;
+    description: string;
+    status: string;
+    entryDate: string;
+    total: string;
+}
+
+export interface JournalLineRow {
+    id: number;
+    account: string;
+    debit: string;
+    credit: string;
+    description?: string;
+}
+
+export interface JournalDetail {
+    id: number;
+    number?: string;
+    description: string;
+    status: string;
+    entryDate: string;
+    lines: JournalLineRow[];
+    totals: { debit: string; credit: string };
+    postedAt?: string;
+}
