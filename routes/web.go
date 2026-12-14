@@ -115,6 +115,12 @@ func Web(route *routing.Router, cfg *config.Config) {
 	schoolRoutes.Post("/school/events/registrations/{registration}/cancel", school.CancelEventRegistration).Name("events.registrations.cancel")
 	schoolRoutes.Post("/school/events/registrations/{registration}/attend", school.AttendEventRegistration).Name("events.registrations.attend")
 
+	schoolRoutes.Get("/school/meetings", school.MeetingsPage).Name("meetings.index")
+	schoolRoutes.Post("/school/meetings", school.StoreMeetingSlot).Name("meetings.store")
+	schoolRoutes.Post("/school/meetings/{meeting}/book", school.BookMeeting).Name("meetings.book")
+	schoolRoutes.Post("/school/meetings/{meeting}/cancel", school.CancelMeeting).Name("meetings.cancel")
+	schoolRoutes.Post("/school/meetings/{meeting}/complete", school.CompleteMeeting).Name("meetings.complete")
+
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)
 	})

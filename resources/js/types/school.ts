@@ -491,3 +491,15 @@ export interface EventRegistrationRow {
     status: string;
     registeredAt: string;
 }
+
+export interface MeetingRow {
+    id: number;
+    teacher?: string;
+    student?: string;
+    startsAt: string;
+    endsAt: string;
+    location?: string;
+    agenda?: string;
+    notes?: string;
+    status: string;
+}
