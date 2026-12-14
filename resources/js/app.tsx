@@ -1,6 +1,10 @@
 import '../css/app.css';
 import { createInertiaApp, type ResolvedComponent } from '@inertiajs/react';
 
+import { TooltipProvider } from '@/components/ui/tooltip';
+import { ThemeProvider } from '@/contexts';
+import { I18nProvider } from '@/i18n';
+
 type PageModule = { default: ResolvedComponent };
 
 const corePages = import.meta.glob<PageModule>('./pages/**/*.tsx');
@@ -31,6 +35,13 @@ void createInertiaApp({
     resolve: resolvePage,
     serverHead: true,
     progress: {
-        color: '#F53003',
+        color: '#FF383C',
     },
+    withApp: (app) => (
+        <ThemeProvider>
+            <I18nProvider>
+                <TooltipProvider>{app}</TooltipProvider>
+            </I18nProvider>
+        </ThemeProvider>
+    ),
 });

@@ -18,7 +18,7 @@ import { notifications } from './data';
 export default function NotificationDropdown() {
     const t = useTranslations('header.notifications');
     const [isOpen, setIsOpen] = useState(false);
-    const [notifying, setNotifying] = useState(true);
+    const [notifying, setNotifying] = useState(false);
 
     const handleOpenChange = (open: boolean) => {
         setIsOpen(open);
@@ -66,6 +66,11 @@ export default function NotificationDropdown() {
                 <DropdownMenuSeparator className="my-0" />
 
                 <ScrollArea scrollbars="vertical" className="h-96">
+                    {notifications.length === 0 && (
+                        <p className="p-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                            Belum ada notifikasi.
+                        </p>
+                    )}
                     <div className="flex flex-col pe-2">
                         {notifications.map((item) => (
                             <Fragment key={item.id}>
@@ -102,7 +107,7 @@ export default function NotificationDropdown() {
                     variant="outline"
                     size="default"
                     nativeButton={false}
-                    render={<Link to="/" />}
+                    render={<Link to="/school" />}
                     className="mt-3 w-full"
                     onClick={() => setIsOpen(false)}
                 >

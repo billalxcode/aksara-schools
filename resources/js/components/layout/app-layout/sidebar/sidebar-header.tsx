@@ -9,14 +9,15 @@ interface AppSidebarHeaderProps {
 export default function AppSidebarHeader({ showContent }: AppSidebarHeaderProps) {
     return (
         <SidebarHeader className="px-5 pt-5 pb-8">
-            <Link to="/" className={cn('flex items-center', !showContent ? 'justify-center' : 'justify-start')}>
+            <Link to="/school" className={cn('flex items-center', !showContent ? 'justify-center' : 'justify-start')}>
                 {showContent ? (
-                    <>
-                        <img className="h-10 w-37.5 dark:hidden" src="/images/logo/logo.svg" alt="Logo" />
-                        <img className="hidden h-10 w-37.5 dark:block" src="/images/logo/logo-dark.svg" alt="Logo" />
-                    </>
+                    <span className="text-xl font-semibold tracking-tight text-gray-800 dark:text-white/90">
+                        Aksara
+                    </span>
                 ) : (
-                    <img src="/images/logo/logo-icon.svg" alt="Logo" className="size-8" />
+                    <span className="flex size-8 items-center justify-center rounded-lg bg-brand-500 text-sm font-bold text-white">
+                        A
+                    </span>
                 )}
             </Link>
         </SidebarHeader>
