@@ -18,7 +18,10 @@ export const navItems: NavItem[] = [
         icon: <LayerIcon className="size-6" />,
         key: 'classes',
         label: 'Kelas & Mapel',
-        path: '/school/classes',
+        subItems: [
+            { key: 'classesList', label: 'Kelas', path: '/school/classes' },
+            { key: 'subjects', label: 'Mapel', path: '/school/subjects' },
+        ],
     },
     {
         icon: <UsersIcon className="size-6" />,

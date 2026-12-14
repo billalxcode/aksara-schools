@@ -125,3 +125,22 @@ export interface ScheduleRow {
     startsAtMinute?: number;
     endsAtMinute?: number;
 }
+
+export interface SubjectRow {
+    id: number;
+    code: string;
+    name: string;
+    shortName?: string | null;
+    type: string;
+    weeklyPeriods: number;
+    requiresDoublePeriod: boolean;
+    requiresLab: boolean;
+    roomType?: string | null;
+    department: string;
+    grades: { id: number; name: string }[];
+}
+
+export interface DepartmentOption {
+    id: number;
+    name: string;
+}
