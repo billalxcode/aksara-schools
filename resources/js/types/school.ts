@@ -290,3 +290,14 @@ export interface InvoicePaymentRow {
     receipt?: string;
     paidOn: string;
 }
+
+export interface PaymentRow {
+    id: number;
+    receipt?: string;
+    invoiceId: number;
+    invoiceNumber?: string;
+    amount: string;
+    method: string;
+    reference?: string;
+    paidOn: string;
+}

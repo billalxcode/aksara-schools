@@ -75,6 +75,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 	schoolRoutes.Post("/school/invoices/{invoice}/issue", school.IssueInvoice).Name("invoices.issue")
 	schoolRoutes.Post("/school/invoices/{invoice}/cancel", school.CancelInvoice).Name("invoices.cancel")
 	schoolRoutes.Post("/school/invoices/{invoice}/payments", school.RecordInvoicePayment).Name("invoices.payments")
+	schoolRoutes.Get("/school/payments", school.Payments).Name("payments.index")
 
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)

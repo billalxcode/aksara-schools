@@ -51,7 +51,10 @@ export const navItems: NavItem[] = [
         icon: <BanknoteUndoIcon className="size-6" />,
         key: 'finance',
         label: 'Keuangan',
-        path: '/school/invoices',
+        subItems: [
+            { key: 'invoices', label: 'Tagihan', path: '/school/invoices' },
+            { key: 'payments', label: 'Pembayaran', path: '/school/payments' },
+        ],
     },
     {
         icon: <UsersIcon className="size-6" />,
