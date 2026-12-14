@@ -68,6 +68,7 @@ export const navItems: NavItem[] = [
         subItems: [
             { key: 'announcements', label: 'Pengumuman', path: '/school/announcements' },
             { key: 'messages', label: 'Pesan', path: '/school/messages' },
+            { key: 'events', label: 'Event', path: '/school/events' },
         ],
     },
     {

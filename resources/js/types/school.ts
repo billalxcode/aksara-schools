@@ -460,3 +460,34 @@ export interface MessageRow {
     createdAt: string;
     mine: boolean;
 }
+
+export interface EventRow {
+    id: number;
+    title: string;
+    status: string;
+    startsAt: string;
+    endsAt: string;
+    location?: string;
+    capacity?: number;
+    tickets: number;
+}
+
+export interface EventDetail {
+    id: number;
+    title: string;
+    description?: string;
+    status: string;
+    startsAt: string;
+    endsAt: string;
+    location?: string;
+    capacity?: number;
+    tickets: number;
+}
+
+export interface EventRegistrationRow {
+    id: number;
+    attendee: string;
+    tickets: number;
+    status: string;
+    registeredAt: string;
+}
