@@ -59,6 +59,7 @@ func share(r *web.Request) (inertia.Props, error) {
 	return inertia.Props{
 		"name":      config.From(r).App.Name,
 		"status":    r.Session().Get("status"),
+		"error":     r.Session().Get("error"),
 		"auth.user": models.CurrentUser(r),
 	}, nil
 }

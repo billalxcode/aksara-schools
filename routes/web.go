@@ -17,14 +17,21 @@ import (
 func Web(route *routing.Router, cfg *config.Config) {
 	route.Get("/", welcome.Show)
 
-	route.Name("school.").Middleware(
+	schoolRoutes := route.Name("school.").Middleware(
 		platform.RequireTenant{},
 		auth.Authenticate{},
 		auth.RequireVerifiedEmail{},
 		identity.RequireMembership{},
 		identity.ShareAccess{},
 		platform.ShareTenant{},
-	).Get("/school", school.Dashboard).Name("dashboard")
+	)
+
+	schoolRoutes.Get("/school", school.Dashboard).Name("dashboard")
+	schoolRoutes.Get("/school/students", school.Students).Name("students.index")
+	schoolRoutes.Post("/school/students", school.StoreStudent).Name("students.store")
+	schoolRoutes.Get("/school/students/{student}", school.ShowStudent).Name("students.show")
+	schoolRoutes.Put("/school/students/{student}", school.UpdateStudent).Name("students.update")
+	schoolRoutes.Post("/school/students/{student}/archive", school.ArchiveStudent).Name("students.archive")
 
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)
