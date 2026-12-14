@@ -28,8 +28,8 @@ func (*Module) Metadata() moduleapi.Metadata {
 		RouteNamePrefix:   "automation.",
 		FrontendNamespace: "automation",
 		DataPolicy:        moduleapi.DataBlocked,
-		PermissionKeys:    []string{PermissionIntegrationsManage, PermissionRulesManage, PermissionCustomFieldsManage, PermissionJobRunsView},
-		Tables:            []string{"notifications", "notification_deliveries", "search_documents", "school_integrations", "automation_rules", "custom_field_definitions", "custom_field_values", "job_runs"},
+		PermissionKeys:    []string{PermissionIntegrationsManage, PermissionRulesManage, PermissionCustomFieldsManage, PermissionJobRunsView, PermissionDataMigrationView, PermissionDataMigrationManage},
+		Tables:            []string{"notifications", "notification_deliveries", "search_documents", "school_integrations", "automation_rules", "custom_field_definitions", "custom_field_values", "job_runs", "data_migration_runs"},
 	}
 }
 
