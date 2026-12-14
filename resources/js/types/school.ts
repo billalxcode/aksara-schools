@@ -301,3 +301,25 @@ export interface PaymentRow {
     reference?: string;
     paidOn: string;
 }
+
+export interface ScholarshipProgramRow {
+    id: number;
+    code: string;
+    name: string;
+    type: string;
+    percentage?: string;
+    amount?: string;
+    activeAwards: number;
+    totalAwards: number;
+}
+
+export interface ScholarshipAwardRow {
+    id: number;
+    program?: string;
+    student?: string;
+    year?: string;
+    awardedOn: string;
+    endedOn?: string;
+    status: string;
+    note?: string;
+}
