@@ -1,4 +1,3 @@
-import { useTranslations } from '@/i18n';
 import { cn } from '@/utils';
 import { Link } from '@/utils/router-shim';
 import type { SubItem } from './types';
@@ -9,8 +8,6 @@ interface SidebarSubmenuItemProps {
 }
 
 export default function SidebarSubmenuItem({ subItem, isActive }: SidebarSubmenuItemProps) {
-    const t = useTranslations('sidebar');
-
     return (
         <li>
             <Link
@@ -21,7 +18,7 @@ export default function SidebarSubmenuItem({ subItem, isActive }: SidebarSubmenu
                     isActive ? 'menu-dropdown-item-active' : 'menu-dropdown-item-inactive',
                 )}
             >
-                {t(`items.${subItem.key}`)}
+                {subItem.label}
                 <span className="ms-auto flex items-center gap-1">
                     {subItem.new && (
                         <span
@@ -30,7 +27,7 @@ export default function SidebarSubmenuItem({ subItem, isActive }: SidebarSubmenu
                                 isActive ? 'menu-dropdown-badge-active' : 'menu-dropdown-badge-inactive',
                             )}
                         >
-                            {t('badges.new')}
+                            {'baru'}
                         </span>
                     )}
                     {subItem.pro && (
@@ -40,7 +37,7 @@ export default function SidebarSubmenuItem({ subItem, isActive }: SidebarSubmenu
                                 isActive ? 'menu-dropdown-badge-pro-active' : 'menu-dropdown-badge-pro-inactive',
                             )}
                         >
-                            {t('badges.pro')}
+                            {'pro'}
                         </span>
                     )}
                 </span>

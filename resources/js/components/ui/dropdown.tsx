@@ -1,4 +1,3 @@
-import { isRtl, useLocale } from '@/i18n';
 import { CheckIcon, ChevronRightIcon } from '@/icons';
 import { cn } from '@/utils';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
@@ -6,10 +5,8 @@ import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import * as React from 'react';
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
-    const locale = useLocale();
-
     return (
-        <DirectionProvider direction={isRtl(locale) ? 'rtl' : 'ltr'}>
+        <DirectionProvider direction="ltr">
             <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />
         </DirectionProvider>
     );

@@ -1,4 +1,3 @@
-import { isRtl, useLocale } from '@/i18n';
 import { cn } from '@/utils';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
@@ -14,10 +13,8 @@ function Slider({
 }: SliderPrimitive.Root.Props) {
     const _values = Array.isArray(value) ? value : Array.isArray(defaultValue) ? defaultValue : [min, max];
 
-    const locale = useLocale();
-
     return (
-        <DirectionProvider direction={isRtl(locale) ? 'rtl' : 'ltr'}>
+        <DirectionProvider direction="ltr">
             <SliderPrimitive.Root
                 className={cn(
                     'relative flex w-full touch-none items-center select-none data-[orientation=vertical]:h-full data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col',

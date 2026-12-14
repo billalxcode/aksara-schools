@@ -6,14 +6,12 @@ import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { useSidebar } from '@/components/ui/sidebar';
-import { useTranslations } from '@/i18n';
 import { HorizontalDotsIcon, MenuTwoIcon, SearchIcon, XIcon } from '@/icons';
 import { cn } from '@/utils';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/utils/router-shim';
 
 export default function AppHeader() {
-    const t = useTranslations('header');
     const inputRef = useRef<HTMLInputElement>(null);
     const [isApplicationMenuOpen, setApplicationMenuOpen] = useState(false);
     const { openMobile, toggleSidebar } = useSidebar();
@@ -47,7 +45,7 @@ export default function AppHeader() {
                         size="icon"
                         className="text-gray-500 lg:size-11 dark:text-gray-400"
                         onClick={toggleSidebar}
-                        aria-label={t('toggleSidebar')}
+                        aria-label="Buka/tutup sidebar"
                     >
                         {openMobile ? (
                             <XIcon className="size-6" />
@@ -81,7 +79,7 @@ export default function AppHeader() {
                                     <InputGroupInput
                                         ref={inputRef}
                                         type="text"
-                                        placeholder={t('searchPlaceholder')}
+                                        placeholder="Cari atau ketik perintah..."
                                         className="text-gray-800 placeholder:text-gray-400 dark:text-white/90 dark:placeholder:text-white/30"
                                     />
                                     <InputGroupAddon align="inline-end">

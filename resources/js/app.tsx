@@ -3,7 +3,6 @@ import { createInertiaApp, type ResolvedComponent } from '@inertiajs/react';
 
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { ThemeProvider } from '@/contexts';
-import { I18nProvider } from '@/i18n';
 
 type PageModule = { default: ResolvedComponent };
 
@@ -39,9 +38,7 @@ void createInertiaApp({
     },
     withApp: (app) => (
         <ThemeProvider>
-            <I18nProvider>
-                <TooltipProvider>{app}</TooltipProvider>
-            </I18nProvider>
+            <TooltipProvider>{app}</TooltipProvider>
         </ThemeProvider>
     ),
 });

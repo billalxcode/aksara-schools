@@ -4,13 +4,12 @@ import { useLocation } from '@/utils/router-shim';
 import { navItems, othersItems, supportItems } from './data';
 import AppSidebarHeader from './sidebar-header';
 import SidebarNavGroup from './sidebar-nav-group';
-import SidebarWidget from './sidebar-widget';
 import type { MenuType, NavItem } from './types';
 
-const menuSections: { type: MenuType; labelKey: string; items: NavItem[] }[] = [
-    { type: 'main', labelKey: 'groups.menu', items: navItems },
-    { type: 'support', labelKey: 'groups.support', items: supportItems },
-    { type: 'others', labelKey: 'groups.others', items: othersItems },
+const menuSections: { type: MenuType; label: string; items: NavItem[] }[] = [
+    { type: 'main', label: 'Menu', items: navItems },
+    { type: 'support', label: 'Dukungan', items: supportItems },
+    { type: 'others', label: 'Lainnya', items: othersItems },
 ];
 
 const findMatchingSubmenu = (path: string) => {
@@ -68,7 +67,7 @@ export default function AppSidebar() {
                         {activeSections.map((section) => (
                             <SidebarNavGroup
                                 key={section.type}
-                                labelKey={section.labelKey}
+                                label={section.label}
                                 menuType={section.type}
                                 items={section.items}
                                 openSubmenu={openSubmenu}
@@ -79,8 +78,6 @@ export default function AppSidebar() {
                         ))}
                     </div>
                 </nav>
-
-                <SidebarWidget />
             </SidebarContent>
         </Sidebar>
     );

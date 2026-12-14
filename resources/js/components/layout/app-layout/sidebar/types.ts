@@ -4,6 +4,7 @@ export type MenuType = 'main' | 'support' | 'others';
 
 export interface SubItem {
     key: string;
+    label: string;
     path: string;
     pro?: boolean;
     new?: boolean;
@@ -12,6 +13,7 @@ export interface SubItem {
 
 export interface NavItem {
     key: string;
+    label: string;
     icon: React.ReactNode;
     path?: string;
     new?: boolean;

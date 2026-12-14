@@ -1,6 +1,5 @@
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { SidebarMenuItem as UiSidebarMenuItem } from '@/components/ui/sidebar';
-import { useTranslations } from '@/i18n';
 import { ChevronDownIcon } from '@/icons';
 import { cn } from '@/utils';
 import { Link } from '@/utils/router-shim';
@@ -16,8 +15,6 @@ interface SidebarMenuItemProps {
 }
 
 export default function SidebarMenuItem({ nav, isOpen, showContent, pathname, onToggle }: SidebarMenuItemProps) {
-    const t = useTranslations('sidebar');
-
     const hasSubItems = Boolean(nav.subItems?.length);
     const hasActiveChild = Boolean(
         nav.subItems?.some(
@@ -43,7 +40,7 @@ export default function SidebarMenuItem({ nav, isOpen, showContent, pathname, on
                         <span className={cn(isItemActive ? 'menu-item-icon-active' : 'menu-item-icon-inactive')}>
                             {nav.icon}
                         </span>
-                        {showContent && <span className="menu-item-text">{t(`items.${nav.key}`)}</span>}
+                        {showContent && <span className="menu-item-text">{nav.label}</span>}
                         {nav.new && showContent && (
                             <span
                                 className={cn(
@@ -51,7 +48,7 @@ export default function SidebarMenuItem({ nav, isOpen, showContent, pathname, on
                                     isItemActive ? 'menu-dropdown-badge-active' : 'menu-dropdown-badge-inactive',
                                 )}
                             >
-                                {t('badges.new')}
+                                {'baru'}
                             </span>
                         )}
                         {showContent && (
@@ -88,7 +85,7 @@ export default function SidebarMenuItem({ nav, isOpen, showContent, pathname, on
                         <span className={cn(isItemActive ? 'menu-item-icon-active' : 'menu-item-icon-inactive')}>
                             {nav.icon}
                         </span>
-                        {showContent && <span className="menu-item-text">{t(`items.${nav.key}`)}</span>}
+                        {showContent && <span className="menu-item-text">{nav.label}</span>}
                     </Link>
                 )
             )}
