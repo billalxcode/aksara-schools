@@ -144,3 +144,36 @@ export interface DepartmentOption {
     id: number;
     name: string;
 }
+
+export interface TimetablePeriodOption {
+    id: number;
+    name: string;
+    sequence: number;
+    startsAtMinute: number;
+    endsAtMinute: number;
+    isBreak: boolean;
+}
+
+export interface ScheduleEntry {
+    id: number;
+    dayOfWeek: number;
+    periodId: number;
+    subjectId: number;
+    teacherId: number;
+    classId: number;
+    teacher: string;
+    subject?: string;
+    subjectCode?: string;
+    period?: string;
+}
+
+export interface PersonOption {
+    id: number;
+    name: string;
+}
+
+export interface SubjectOption {
+    id: number;
+    name: string;
+    code: string;
+}
