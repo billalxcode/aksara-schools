@@ -177,3 +177,32 @@ export interface SubjectOption {
     name: string;
     code: string;
 }
+
+export interface AssessmentRow {
+    id: number;
+    title: string;
+    type: string;
+    maxScore: string;
+    status: string;
+    subject?: string;
+    category?: string;
+}
+
+export interface AssessmentRosterRow {
+    id: number;
+    name: string;
+    nis: string;
+    score?: string;
+}
+
+export interface TermOption {
+    id: number;
+    name: string;
+    sequence: number;
+}
+
+export interface CategoryOption {
+    id: number;
+    code: string;
+    name: string;
+}
