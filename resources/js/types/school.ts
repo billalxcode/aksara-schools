@@ -63,3 +63,65 @@ export interface StaffRow {
     employment_status: string;
     archived_at?: string | null;
 }
+
+export interface AcademicYearOption {
+    id: number;
+    label: string;
+    status: string;
+}
+
+export interface GradeOption {
+    id: number;
+    code: string;
+    name: string;
+}
+
+export interface TrackOption {
+    id: number;
+    code: string;
+    name: string;
+}
+
+export interface ClassRow {
+    id: number;
+    displayName: string;
+    code: string;
+    section: string;
+    capacity: number;
+    students: number;
+    status: string;
+    grade: string;
+    track: string;
+    year: string;
+}
+
+export interface ClassDetail {
+    id: number;
+    displayName: string;
+    code: string;
+    section: string;
+    capacity: number;
+    status: string;
+    grade: string;
+    track: string;
+    year: string;
+    studentCount: number;
+    homeroom: { name: string } | null;
+}
+
+export interface SubjectSummary {
+    id: number;
+    name: string;
+    teacher: string;
+    periods: number;
+}
+
+export interface ScheduleRow {
+    id: number;
+    dayOfWeek: number;
+    subject?: string;
+    teacher?: string;
+    period?: string;
+    startsAtMinute?: number;
+    endsAtMinute?: number;
+}

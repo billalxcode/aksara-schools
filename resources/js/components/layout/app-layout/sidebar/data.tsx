@@ -1,4 +1,4 @@
-import { LayoutGridIcon, UserCircleIcon, UsersIcon } from '@/icons';
+import { LayerIcon, LayoutGridIcon, UserCircleIcon, UsersIcon } from '@/icons';
 import type { NavItem } from './types';
 
 export const navItems: NavItem[] = [
@@ -13,6 +13,12 @@ export const navItems: NavItem[] = [
         key: 'students',
         label: 'Siswa',
         path: '/school/students',
+    },
+    {
+        icon: <LayerIcon className="size-6" />,
+        key: 'classes',
+        label: 'Kelas & Mapel',
+        path: '/school/classes',
     },
     {
         icon: <UsersIcon className="size-6" />,

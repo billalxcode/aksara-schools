@@ -43,6 +43,10 @@ func Web(route *routing.Router, cfg *config.Config) {
 	schoolRoutes.Put("/school/staff/{staff}", school.UpdateStaff).Name("staff.update")
 	schoolRoutes.Post("/school/staff/{staff}/archive", school.ArchiveStaff).Name("staff.archive")
 
+	schoolRoutes.Get("/school/classes", school.Classes).Name("classes.index")
+	schoolRoutes.Post("/school/classes", school.StoreClass).Name("classes.store")
+	schoolRoutes.Get("/school/classes/{class}", school.ShowClass).Name("classes.show")
+
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)
 	})
