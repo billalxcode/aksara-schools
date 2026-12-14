@@ -36,3 +36,30 @@ export interface EnrollmentRow {
     ended_on: string | null;
     class?: { id: number; display_name: string } | null;
 }
+
+export interface TeacherRow {
+    id: number;
+    employee_number: string;
+    nuptk: string | null;
+    name: string;
+    gender: 'male' | 'female';
+    email: string | null;
+    phone: string | null;
+    employment_type: string;
+    employment_status: string;
+    archived_at?: string | null;
+}
+
+export interface StaffRow {
+    id: number;
+    employee_number: string;
+    name: string;
+    gender: 'male' | 'female';
+    email: string | null;
+    phone: string | null;
+    position: string;
+    department_id: number | null;
+    employment_type: string;
+    employment_status: string;
+    archived_at?: string | null;
+}

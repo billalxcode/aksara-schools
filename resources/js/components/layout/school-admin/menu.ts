@@ -18,13 +18,14 @@ export interface MenuItem {
     label: string;
     icon: ComponentType<SVGProps<SVGSVGElement>>;
     path?: string;
+    aliases?: string[];
     disabled?: boolean;
 }
 
 export const menu: MenuItem[] = [
     { key: 'dashboard', label: 'Dashboard', icon: LayoutGridIcon, path: '/school' },
     { key: 'students', label: 'Siswa', icon: UserCircleIcon, disabled: true },
-    { key: 'people', label: 'Guru & Staff', icon: UsersIcon, disabled: true },
+    { key: 'people', label: 'Guru & Staff', icon: UsersIcon, path: '/school/teachers', aliases: ['/school/staff'] },
     { key: 'classes', label: 'Kelas & Mapel', icon: LayerIcon, disabled: true },
     { key: 'schedule', label: 'Jadwal', icon: CalendarIcon, disabled: true },
     { key: 'academics', label: 'Akademik', icon: TaskIcon, disabled: true },
@@ -35,7 +36,7 @@ export const menu: MenuItem[] = [
 ];
 
 export function menuLabel(pathname: string): string {
-    const active = menu.find((item) => item.path === pathname);
+    const active = menu.find((item) => item.path === pathname || item.aliases?.includes(pathname));
 
     return active?.label ?? 'School Admin';
 }

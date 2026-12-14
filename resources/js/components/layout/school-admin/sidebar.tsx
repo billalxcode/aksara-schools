@@ -46,7 +46,7 @@ export function SchoolAdminSidebar() {
                                 return (
                                     <SidebarMenuItem key={item.key}>
                                         <SidebarMenuButton
-                                            isActive={item.path === pathname}
+                                            isActive={item.path === pathname || item.aliases?.includes(pathname)}
                                             disabled={item.disabled}
                                             tooltip={item.label}
                                             render={item.disabled ? undefined : <Link href={item.path ?? '/school'} />}

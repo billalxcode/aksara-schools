@@ -314,13 +314,13 @@ func validateStudent(r *web.Request, schoolID int64, form StudentForm, exceptID 
 		return web.Fail(err)
 	}
 	if taken {
-		return studentFieldError("nis", "NIS sudah dipakai di sekolah ini.")
+		return fieldError("nis", "NIS sudah dipakai di sekolah ini.")
 	}
 
 	if form.ClassID != nil {
 		if _, err := model.Query[academicsmodels.Class]().WhereEq("id", *form.ClassID).WhereEq("school_id", schoolID).First(r); err != nil {
 			if db.IsNotFound(err) {
-				return studentFieldError("class_id", "Kelas tidak ditemukan.")
+				return fieldError("class_id", "Kelas tidak ditemukan.")
 			}
 
 			return web.Fail(err)
@@ -328,13 +328,13 @@ func validateStudent(r *web.Request, schoolID int64, form StudentForm, exceptID 
 	}
 
 	if _, err := date.Parse(form.DateOfBirth); err != nil {
-		return studentFieldError("date_of_birth", "Tanggal lahir tidak valid.")
+		return fieldError("date_of_birth", "Tanggal lahir tidak valid.")
 	}
 
 	return nil
 }
 
-func studentFieldError(field, message string) *web.Response {
+func fieldError(field, message string) *web.Response {
 	errs := validation.Errors{}
 	errs.Add(field, message)
 
