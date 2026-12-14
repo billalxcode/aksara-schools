@@ -17,4 +17,5 @@ var All = []db.Migration{
 	{Name: "2026_12_13_000900_platform_create_security_events_table", Run: createSecurityEventsTable},
 	{Name: "2026_12_13_001100_platform_create_backup_runs_table", Run: createBackupRunsTable},
 	{Name: "2026_12_13_002000_platform_create_school_onboarding_steps_table", Run: createSchoolOnboardingStepsTable},
+	{Name: "2026_12_15_007000_platform_create_releases_table", Run: createReleasesTable},
 }
