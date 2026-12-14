@@ -1,6 +1,10 @@
 package models
 
-import "time"
+import (
+	"time"
+
+	academicsmodels "app/modules/academics/models"
+)
 
 // Schedule is one class's lesson slot: a subject taught by a teacher on a
 // weekday in a timetable period.
@@ -16,4 +20,8 @@ type Schedule struct {
 	DayOfWeek      int       `json:"day_of_week"`
 	CreatedAt      time.Time `json:"created_at"`
 	UpdatedAt      time.Time `json:"updated_at"`
+
+	Class   *academicsmodels.Class   `json:"class,omitzero" model:"belongs_to"`
+	Subject *academicsmodels.Subject `json:"subject,omitzero" model:"belongs_to"`
+	Period  *TimetablePeriod         `json:"period,omitzero" model:"belongs_to"`
 }
