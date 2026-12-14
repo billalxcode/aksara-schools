@@ -323,3 +323,29 @@ export interface ScholarshipAwardRow {
     status: string;
     note?: string;
 }
+
+export interface PayrollRunRow {
+    id: number;
+    period: string;
+    status: string;
+    items: number;
+    net: string;
+}
+
+export interface PayrollItemRow {
+    id: number;
+    employee: string;
+    type: string;
+    base: string;
+    allowances: string;
+    deductions: string;
+    net: string;
+}
+
+export interface PayrollRunDetail {
+    id: number;
+    period: string;
+    status: string;
+    items: PayrollItemRow[];
+    totals: { base: string; allowances: string; deductions: string; net: string };
+}
