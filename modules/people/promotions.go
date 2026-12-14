@@ -233,7 +233,7 @@ func FinalizePromotionBatch(ctx context.Context, batchID int64) (*models.Promoti
 				if err != nil {
 					return err
 				}
-				if err := model.Update(ctx, student, db.Values{"status": models.StudentStatusGraduated}); err != nil {
+				if err := model.Update(ctx, student, db.Values{"status": models.StudentStatusGraduated, "class_id": nil}); err != nil {
 					return err
 				}
 			} else {

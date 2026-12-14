@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"go.laravel.com/auth"
+	"go.laravel.com/model"
 
 	"app/modules/academics"
 	academicsmodels "app/modules/academics/models"
@@ -332,4 +333,48 @@ func studentAt(t *testing.T, ctx context.Context, nis string) peoplemodels.Stude
 	}
 
 	return *student
+}
+
+func TestEnrollmentSyncsStudentClass(t *testing.T) {
+	client := testkit.New(t)
+	school := client.Create(platformfactories.School)
+	ctx := platform.WithSchool(client.Context(), &school)
+	year, grade := classSetup(t, ctx)
+	first := createClass(t, ctx, year.ID, grade.ID, "A", "7A", 32)
+	second := createClass(t, ctx, year.ID, grade.ID, "B", "7B", 32)
+	student := studentAt(t, ctx, "2026001")
+
+	enrollment, err := people.EnrollStudent(ctx, student.ID, first.ID, people.EnrollmentInput{StartedOn: parseDate(t, "2026-07-01")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if stored := studentRowOf(t, ctx, student.ID); stored.ClassID == nil || *stored.ClassID != first.ID {
+		t.Fatalf("class = %v, want %d after enrolling", stored.ClassID, first.ID)
+	}
+
+	transferred, err := people.TransferClass(ctx, enrollment.ID, second.ID, parseDate(t, "2026-08-01"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if stored := studentRowOf(t, ctx, student.ID); stored.ClassID == nil || *stored.ClassID != second.ID {
+		t.Fatalf("class = %v, want %d after transfer", stored.ClassID, second.ID)
+	}
+
+	if _, err := people.WithdrawStudent(ctx, transferred.ID, parseDate(t, "2026-09-01")); err != nil {
+		t.Fatal(err)
+	}
+	if stored := studentRowOf(t, ctx, student.ID); stored.ClassID != nil {
+		t.Fatalf("class = %v, want nil after withdrawal", stored.ClassID)
+	}
+}
+
+func studentRowOf(t *testing.T, ctx context.Context, id int64) peoplemodels.Student {
+	t.Helper()
+
+	row, err := model.Query[peoplemodels.Student]().WhereEq("id", id).First(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	return row
 }

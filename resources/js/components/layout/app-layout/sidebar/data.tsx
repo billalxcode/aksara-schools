@@ -33,7 +33,10 @@ export const navItems: NavItem[] = [
         icon: <TaskIcon className="size-6" />,
         key: 'academics',
         label: 'Akademik',
-        path: '/school/assessments',
+        subItems: [
+            { key: 'assessments', label: 'Asesmen & Nilai', path: '/school/assessments' },
+            { key: 'reportCards', label: 'Rapor', path: '/school/report-cards' },
+        ],
     },
     {
         icon: <UsersIcon className="size-6" />,

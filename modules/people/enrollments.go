@@ -86,6 +86,10 @@ func EnrollStudent(ctx context.Context, studentID, classID int64, in EnrollmentI
 		return nil, err
 	}
 
+	if err := model.Update(ctx, student, db.Values{"class_id": class.ID}); err != nil {
+		return nil, err
+	}
+
 	return row, nil
 }
 
@@ -143,8 +147,16 @@ func TransferClass(ctx context.Context, enrollmentID, newClassID int64, effectiv
 			Status:         models.EnrollmentStatusEnrolled,
 			StartedOn:      effective,
 		}
+		if err := model.Create(ctx, created); err != nil {
+			return err
+		}
 
-		return model.Create(ctx, created)
+		student, err := studentRow(ctx, schoolID, current.StudentID)
+		if err != nil {
+			return err
+		}
+
+		return model.Update(ctx, student, db.Values{"class_id": class.ID})
 	})
 	if err != nil {
 		return nil, err
@@ -180,6 +192,14 @@ func WithdrawStudent(ctx context.Context, enrollmentID int64, effectiveOn date.D
 		"ended_on": effective,
 		"status":   models.EnrollmentStatusWithdrawn,
 	}); err != nil {
+		return nil, err
+	}
+
+	student, err := studentRow(ctx, schoolID, current.StudentID)
+	if err != nil {
+		return nil, err
+	}
+	if err := model.Update(ctx, student, db.Values{"class_id": nil}); err != nil {
 		return nil, err
 	}
 

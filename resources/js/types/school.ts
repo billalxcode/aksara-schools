@@ -206,3 +206,23 @@ export interface CategoryOption {
     code: string;
     name: string;
 }
+
+export interface ReportCardRow {
+    studentId: number;
+    name: string;
+    nis: string;
+    reportCardId?: number;
+    status: string;
+    lines: number;
+    average: string;
+    publishedAt?: string;
+}
+
+export interface ReportCardLineRow {
+    id: number;
+    subject: string;
+    numericScore?: string;
+    letterGrade?: string;
+    competency?: string;
+    narrative?: string;
+}
