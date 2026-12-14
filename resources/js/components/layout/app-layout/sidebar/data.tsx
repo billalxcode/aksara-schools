@@ -65,7 +65,10 @@ export const navItems: NavItem[] = [
         icon: <ChatIcon className="size-6" />,
         key: 'communication',
         label: 'Komunikasi',
-        subItems: [{ key: 'announcements', label: 'Pengumuman', path: '/school/announcements' }],
+        subItems: [
+            { key: 'announcements', label: 'Pengumuman', path: '/school/announcements' },
+            { key: 'messages', label: 'Pesan', path: '/school/messages' },
+        ],
     },
     {
         icon: <UsersIcon className="size-6" />,

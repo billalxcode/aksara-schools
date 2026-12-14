@@ -437,3 +437,26 @@ export interface MemberOption {
     name: string;
     email: string;
 }
+
+export interface ConversationRow {
+    id: number;
+    type: string;
+    title?: string;
+    lastMessageAt?: string;
+}
+
+export interface ConversationDetail {
+    id: number;
+    type: string;
+    title?: string;
+    members: { id: number; name?: string }[];
+    memberCount: number;
+}
+
+export interface MessageRow {
+    id: number;
+    body: string;
+    sender?: string;
+    createdAt: string;
+    mine: boolean;
+}
