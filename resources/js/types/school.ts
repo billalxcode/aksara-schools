@@ -226,3 +226,27 @@ export interface ReportCardLineRow {
     competency?: string;
     narrative?: string;
 }
+
+export interface TranscriptLineRow {
+    id: number;
+    subject: string;
+    numericScore?: string;
+    letterGrade?: string;
+    narrative?: string;
+}
+
+export interface TranscriptView {
+    id: number;
+    status: string;
+    lines: TranscriptLineRow[];
+    average: string;
+    generatedAt: string;
+    publishedAt: string;
+}
+
+export interface TranscriptHistoryRow {
+    id: number;
+    year: string;
+    status: string;
+    issuedAt: string;
+}

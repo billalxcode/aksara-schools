@@ -36,6 +36,7 @@ export const navItems: NavItem[] = [
         subItems: [
             { key: 'assessments', label: 'Asesmen & Nilai', path: '/school/assessments' },
             { key: 'reportCards', label: 'Rapor', path: '/school/report-cards' },
+            { key: 'transcripts', label: 'Transkrip', path: '/school/transcripts' },
         ],
     },
     {
