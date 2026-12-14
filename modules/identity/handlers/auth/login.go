@@ -9,15 +9,26 @@ import (
 	"go.laravel.com/web"
 
 	"app/modules/identity/forms"
+	"app/modules/platform"
 )
 
 // loginLimit is how many failed attempts one email and address may make per
 // minute.
 var loginLimit = rate.PerMinute(5)
 
-// ShowLogin renders the sign-in page.
-func ShowLogin(*web.Request) *web.Response {
-	return inertia.Render("Identity/Auth/Login", inertia.Props{})
+// ShowLogin renders the sign-in page, including the tenant's identity when
+// the host resolves a school.
+func ShowLogin(r *web.Request) *web.Response {
+	props := inertia.Props{}
+	if school, ok := platform.SchoolFrom(r); ok {
+		props["school"] = platform.Summarize(school)
+		props["branding"] = inertia.Props{
+			"display_name": school.Name,
+			"theme":        "default",
+		}
+	}
+
+	return inertia.Render("Identity/Auth/Login", props)
 }
 
 // StoreLogin verifies the credentials, throttling failed attempts.

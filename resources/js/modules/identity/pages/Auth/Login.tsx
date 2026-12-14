@@ -1,82 +1,126 @@
-import { Head, Link, useForm } from '@inertiajs/react';
-import type { FormEvent } from 'react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import { useState, type FormEvent } from 'react';
 
-import AuthField from '../../components/AuthField';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
+import { EnvelopeIcon, EyeCloseIcon, EyeIcon } from '@/icons';
+import type { SharedProps } from '@/types/app';
+
 import AuthLayout from '../../components/AuthLayout';
 
-interface Props {
+interface LoginProps extends SharedProps {
     status?: string | null;
-    [key: string]: unknown;
 }
 
-export default function Login({ status }: Props) {
-    const { data, setData, post, processing, errors } = useForm({
+export default function Login() {
+    const { props } = usePage<LoginProps>();
+    const status = typeof props.status === 'string' ? props.status : null;
+
+    const [showPassword, setShowPassword] = useState(false);
+    const form = useForm({
         email: '',
         password: '',
         remember: false,
     });
 
-    function submit(event: FormEvent) {
+    const submit = (event: FormEvent) => {
         event.preventDefault();
-        post('/login');
-    }
+        form.post('/login', {
+            onFinish: () => form.reset('password'),
+        });
+    };
 
     return (
         <>
             <Head title="Masuk" />
 
-            <AuthLayout title="Masuk" description="Gunakan email dan password akun sekolah Anda.">
-                {status && <p className="mb-4 rounded-md bg-[#F1EFE9] px-3 py-2 text-sm text-[#4A463F]">{status}</p>}
+            <AuthLayout title="Masuk" description="Masukkan email dan password akun sekolah Anda.">
+                {status && (
+                    <div className="mb-5 rounded-lg bg-gray-50 px-4 py-3 text-sm text-gray-600" role="status">
+                        {status}
+                    </div>
+                )}
 
-                <form onSubmit={submit} className="space-y-5">
-                    <AuthField
-                        id="email"
-                        label="Email"
-                        type="email"
-                        name="email"
-                        autoComplete="email"
-                        autoFocus
-                        value={data.email}
-                        onChange={(event) => setData('email', event.target.value)}
-                        error={errors.email}
-                    />
+                <form onSubmit={submit} className="space-y-5" noValidate>
+                    <Field data-invalid={Boolean(form.errors.email)}>
+                        <FieldLabel htmlFor="email" className="mb-1.5 block">
+                            Email <span className="text-red-500">*</span>
+                        </FieldLabel>
+                        <InputGroup>
+                            <InputGroupAddon align="inline-start">
+                                <EnvelopeIcon className="size-5 text-gray-500" />
+                            </InputGroupAddon>
+                            <InputGroupInput
+                                id="email"
+                                type="email"
+                                name="email"
+                                autoComplete="email"
+                                autoFocus
+                                placeholder="nama@sekolah.sch.id"
+                                value={form.data.email}
+                                onChange={(event) => form.setData('email', event.target.value)}
+                                aria-invalid={Boolean(form.errors.email)}
+                            />
+                        </InputGroup>
+                        {form.errors.email && <FieldError>{form.errors.email}</FieldError>}
+                    </Field>
 
-                    <AuthField
-                        id="password"
-                        label="Password"
-                        type="password"
-                        name="password"
-                        autoComplete="current-password"
-                        value={data.password}
-                        onChange={(event) => setData('password', event.target.value)}
-                        error={errors.password}
-                    />
+                    <Field data-invalid={Boolean(form.errors.password)}>
+                        <FieldLabel htmlFor="password" className="mb-1.5 block">
+                            Password <span className="text-red-500">*</span>
+                        </FieldLabel>
+                        <InputGroup>
+                            <InputGroupInput
+                                id="password"
+                                type={showPassword ? 'text' : 'password'}
+                                name="password"
+                                autoComplete="current-password"
+                                placeholder="Masukkan password"
+                                value={form.data.password}
+                                onChange={(event) => form.setData('password', event.target.value)}
+                                aria-invalid={Boolean(form.errors.password)}
+                            />
+                            <InputGroupAddon align="inline-end">
+                                <InputGroupButton
+                                    type="button"
+                                    aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                                    onClick={() => setShowPassword((value) => !value)}
+                                >
+                                    {showPassword ? (
+                                        <EyeIcon className="size-5" />
+                                    ) : (
+                                        <EyeCloseIcon className="size-5" />
+                                    )}
+                                </InputGroupButton>
+                            </InputGroupAddon>
+                        </InputGroup>
+                        {form.errors.password && <FieldError>{form.errors.password}</FieldError>}
+                    </Field>
 
-                    <label className="flex items-center gap-2 text-sm text-[#4A463F]">
-                        <input
-                            type="checkbox"
-                            checked={data.remember}
-                            onChange={(event) => setData('remember', event.target.checked)}
-                            className="h-4 w-4 rounded border-[#1F1D1A]/25"
-                        />
-                        Ingat saya
-                    </label>
+                    <div className="flex items-center justify-between gap-3">
+                        <label className="flex items-center gap-2 text-sm text-gray-600">
+                            <Checkbox
+                                checked={form.data.remember}
+                                onCheckedChange={(checked) => form.setData('remember', checked === true)}
+                            />
+                            Ingat saya
+                        </label>
 
-                    <button
-                        type="submit"
-                        disabled={processing}
-                        className="w-full rounded-md bg-[#1F1D1A] px-3 py-2 text-sm font-medium text-white hover:bg-[#1F1D1A]/90 disabled:opacity-60"
-                    >
-                        Masuk
-                    </button>
+                        <Link
+                            href="/forgot-password"
+                            className="text-sm font-medium text-brand-500 hover:text-brand-600"
+                        >
+                            Lupa password?
+                        </Link>
+                    </div>
+
+                    <Button type="submit" className="w-full" size="lg" disabled={form.processing}>
+                        {form.processing ? 'Memproses...' : 'Masuk'}
+                    </Button>
                 </form>
             </AuthLayout>
-
-            <div className="mt-6 text-center text-sm">
-                <Link href="/forgot-password" className="text-[#4A463F] underline underline-offset-4">
-                    Lupa password?
-                </Link>
-            </div>
         </>
     );
 }
