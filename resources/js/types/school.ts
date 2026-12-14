@@ -349,3 +349,21 @@ export interface PayrollRunDetail {
     items: PayrollItemRow[];
     totals: { base: string; allowances: string; deductions: string; net: string };
 }
+
+export interface VendorRow {
+    id: number;
+    code: string;
+    name: string;
+    phone?: string;
+    email?: string;
+}
+
+export interface ExpenseRow {
+    id: number;
+    description: string;
+    vendor?: string;
+    category?: string;
+    amount: string;
+    expenseDate: string;
+    status: string;
+}
