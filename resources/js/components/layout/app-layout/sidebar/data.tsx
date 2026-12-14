@@ -1,4 +1,12 @@
-import { CalendarIcon, LayerIcon, LayoutGridIcon, TaskIcon, UserCircleIcon, UsersIcon } from '@/icons';
+import {
+    BanknoteUndoIcon,
+    CalendarIcon,
+    LayerIcon,
+    LayoutGridIcon,
+    TaskIcon,
+    UserCircleIcon,
+    UsersIcon,
+} from '@/icons';
 import type { NavItem } from './types';
 
 export const navItems: NavItem[] = [
@@ -38,6 +46,12 @@ export const navItems: NavItem[] = [
             { key: 'reportCards', label: 'Rapor', path: '/school/report-cards' },
             { key: 'transcripts', label: 'Transkrip', path: '/school/transcripts' },
         ],
+    },
+    {
+        icon: <BanknoteUndoIcon className="size-6" />,
+        key: 'finance',
+        label: 'Keuangan',
+        path: '/school/invoices',
     },
     {
         icon: <UsersIcon className="size-6" />,

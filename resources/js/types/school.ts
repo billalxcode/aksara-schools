@@ -250,3 +250,43 @@ export interface TranscriptHistoryRow {
     status: string;
     issuedAt: string;
 }
+
+export interface FeeTypeOption {
+    id: number;
+    code: string;
+    name: string;
+    default_amount: string;
+}
+
+export interface StudentOption {
+    id: number;
+    name: string;
+    nis: string;
+}
+
+export interface InvoiceRow {
+    id: number;
+    number?: string;
+    student?: string;
+    total: string;
+    paid: string;
+    balance: string;
+    status: string;
+    issuedOn: string;
+    dueOn: string;
+}
+
+export interface InvoiceLineRow {
+    id: number;
+    description: string;
+    amount: string;
+}
+
+export interface InvoicePaymentRow {
+    id: number;
+    amount: string;
+    method: string;
+    reference?: string;
+    receipt?: string;
+    paidOn: string;
+}
