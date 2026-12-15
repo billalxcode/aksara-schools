@@ -571,3 +571,13 @@ export interface SubmissionRow {
     score?: string;
     feedback?: string;
 }
+
+export interface TeacherAssessmentRow {
+    id: number;
+    title: string;
+    type: string;
+    maxScore: string;
+    status: string;
+    subject?: string;
+    category?: string;
+}
