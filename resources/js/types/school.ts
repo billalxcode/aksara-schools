@@ -503,3 +503,38 @@ export interface MeetingRow {
     notes?: string;
     status: string;
 }
+
+export interface SchoolSettings {
+    id: number;
+    name: string;
+    shortName: string;
+    slug: string;
+    type: string;
+    legalName: string;
+    npsn: string;
+    accreditation: string;
+    phone: string;
+    email: string;
+    timezone: string;
+    locale: string;
+    status: string;
+}
+
+export interface DomainRow {
+    id: number;
+    domain: string;
+    type: string;
+    is_primary: boolean;
+    verified_at?: string | null;
+    dns_status?: string | null;
+    verification_token?: string | null;
+}
+
+export interface ModuleRow {
+    key: string;
+    name: string;
+    description: string;
+    tier: string;
+    required: boolean;
+    enabled: boolean;
+}

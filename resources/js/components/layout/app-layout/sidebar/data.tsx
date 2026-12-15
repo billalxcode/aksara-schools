@@ -2,6 +2,7 @@ import {
     BanknoteUndoIcon,
     CalendarIcon,
     ChatIcon,
+    GearIcon,
     LayerIcon,
     LayoutGridIcon,
     TaskIcon,
@@ -71,6 +72,12 @@ export const navItems: NavItem[] = [
             { key: 'events', label: 'Event', path: '/school/events' },
             { key: 'meetings', label: 'Pertemuan', path: '/school/meetings' },
         ],
+    },
+    {
+        icon: <GearIcon className="size-6" />,
+        key: 'settings',
+        label: 'Pengaturan Sekolah',
+        path: '/school/settings',
     },
     {
         icon: <UsersIcon className="size-6" />,

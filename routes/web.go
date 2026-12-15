@@ -121,6 +121,11 @@ func Web(route *routing.Router, cfg *config.Config) {
 	schoolRoutes.Post("/school/meetings/{meeting}/cancel", school.CancelMeeting).Name("meetings.cancel")
 	schoolRoutes.Post("/school/meetings/{meeting}/complete", school.CompleteMeeting).Name("meetings.complete")
 
+	schoolRoutes.Get("/school/settings", school.Settings).Name("settings.index")
+	schoolRoutes.Put("/school/settings/profile", school.UpdateSettingsProfile).Name("settings.profile")
+	schoolRoutes.Put("/school/settings/branding", school.UpdateSettingsBranding).Name("settings.branding")
+	schoolRoutes.Post("/school/settings/modules/{module}/toggle", school.ToggleModule).Name("settings.modules.toggle")
+
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)
 	})
