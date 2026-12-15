@@ -139,6 +139,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 		platform.ShareTenant{},
 	)
 	teacherRoutes.Get("/teacher", teacher.Dashboard).Name("dashboard")
+	teacherRoutes.Get("/teacher/classes", teacher.Classes).Name("classes.index")
 
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)

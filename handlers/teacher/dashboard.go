@@ -6,12 +6,10 @@ import (
 	"time"
 
 	"go.laravel.com/date"
-	"go.laravel.com/db"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/web"
 
-	"app/models"
 	academicsmodels "app/modules/academics/models"
 	communicationmodels "app/modules/communication/models"
 	learningmodels "app/modules/learning/models"
@@ -31,21 +29,9 @@ func Dashboard(r *web.Request) *web.Response {
 		return platform.AbortTenant(r, http.StatusNotFound, "tenant_not_found", "Sekolah tidak ditemukan.")
 	}
 
-	user := models.CurrentUser(r)
-	if user == nil {
-		return web.Abort(http.StatusForbidden)
-	}
-
-	teacher, err := model.Query[peoplemodels.Teacher]().
-		WhereEq("school_id", school.ID).
-		WhereEq("user_id", user.ID).
-		First(r)
-	if err != nil {
-		if db.IsNotFound(err) {
-			return platform.AbortRequest(r, http.StatusForbidden, "forbidden", "Akun belum terhubung ke data guru.")
-		}
-
-		return web.Fail(err)
+	teacher, _, failure := teacherFromUser(r)
+	if failure != nil {
+		return failure
 	}
 
 	now := time.Now()
