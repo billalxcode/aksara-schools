@@ -3,6 +3,7 @@ import {
     CalendarIcon,
     ChatIcon,
     GearIcon,
+    PieChartIcon,
     LayerIcon,
     LayoutGridIcon,
     TaskIcon,
@@ -78,6 +79,12 @@ export const navItems: NavItem[] = [
         key: 'settings',
         label: 'Pengaturan Sekolah',
         path: '/school/settings',
+    },
+    {
+        icon: <PieChartIcon className="size-6" />,
+        key: 'reports',
+        label: 'Laporan',
+        path: '/school/reports',
     },
     {
         icon: <UsersIcon className="size-6" />,

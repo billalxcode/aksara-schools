@@ -126,6 +126,9 @@ func Web(route *routing.Router, cfg *config.Config) {
 	schoolRoutes.Put("/school/settings/branding", school.UpdateSettingsBranding).Name("settings.branding")
 	schoolRoutes.Post("/school/settings/modules/{module}/toggle", school.ToggleModule).Name("settings.modules.toggle")
 
+	schoolRoutes.Get("/school/reports", school.ReportsPage).Name("reports.index")
+	schoolRoutes.Get("/school/reports/export", school.ExportReport).Name("reports.export")
+
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)
 	})

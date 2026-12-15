@@ -538,3 +538,16 @@ export interface ModuleRow {
     required: boolean;
     enabled: boolean;
 }
+
+export interface ReportSummary {
+    key: string;
+    name: string;
+    description: string;
+    columns: { key: string; label: string }[];
+}
+
+export interface ReportResult {
+    key: string;
+    columns: { key: string; label: string }[];
+    rows: string[][];
+}
