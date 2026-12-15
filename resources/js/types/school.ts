@@ -551,3 +551,23 @@ export interface ReportResult {
     columns: { key: string; label: string }[];
     rows: string[][];
 }
+
+export interface TeacherAssignmentRow {
+    id: number;
+    title: string;
+    status: string;
+    dueAt: string;
+    maxScore: string;
+    class?: string;
+    subject?: string;
+    instructions?: string;
+}
+
+export interface SubmissionRow {
+    id: number;
+    student?: string;
+    status: string;
+    submittedAt: string;
+    score?: string;
+    feedback?: string;
+}

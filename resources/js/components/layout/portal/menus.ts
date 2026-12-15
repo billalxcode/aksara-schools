@@ -60,7 +60,7 @@ export const teacherMenu: PortalMenuItem[] = [
     { key: 'classes', label: 'Kelas Saya', icon: UsersIcon, path: '/teacher/classes' },
     { key: 'schedule', label: 'Jadwal', icon: CalendarIcon, disabled: true },
     { key: 'attendance', label: 'Absensi', icon: TaskIcon, path: '/teacher/attendance' },
-    { key: 'assignments', label: 'Tugas', icon: TaskIcon, disabled: true },
+    { key: 'assignments', label: 'Tugas', icon: TaskIcon, path: '/teacher/assignments' },
     { key: 'assessments', label: 'Penilaian', icon: TaskIcon, disabled: true },
     { key: 'reportCards', label: 'Rapor', icon: TaskIcon, disabled: true },
     { key: 'leave', label: 'Cuti & Izin', icon: CalendarIcon, disabled: true },

@@ -39,3 +39,7 @@ func teacherFromUser(r *web.Request) (*peoplemodels.Teacher, int64, *web.Respons
 
 	return &teacher, school.ID, nil
 }
+
+func currentUserOf(r *web.Request) *models.User {
+	return models.CurrentUser(r)
+}
