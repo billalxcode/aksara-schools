@@ -1,9 +1,12 @@
-import AppLayout from '@/components/layout/app-layout';
 import type { ReactNode } from 'react';
 
-/**
- * Every dashboard page renders through TailAdmin's own AppLayout.
- */
+import { schoolAdminMenu } from '@/components/layout/portal/menus';
+import PortalLayout from '@/layouts/portal-layout';
+
 export default function SchoolAdminLayout({ children }: { children: ReactNode }) {
-    return <AppLayout>{children}</AppLayout>;
+    return (
+        <PortalLayout menu={schoolAdminMenu} roleLabel="School Admin">
+            {children}
+        </PortalLayout>
+    );
 }

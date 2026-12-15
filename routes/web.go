@@ -9,6 +9,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/handlers/school"
+	"app/handlers/teacher"
 	"app/handlers/welcome"
 	"app/modules/identity"
 	"app/modules/platform"
@@ -128,6 +129,16 @@ func Web(route *routing.Router, cfg *config.Config) {
 
 	schoolRoutes.Get("/school/reports", school.ReportsPage).Name("reports.index")
 	schoolRoutes.Get("/school/reports/export", school.ExportReport).Name("reports.export")
+
+	teacherRoutes := route.Name("teacher.").Middleware(
+		platform.RequireTenant{},
+		auth.Authenticate{},
+		auth.RequireVerifiedEmail{},
+		identity.RequireMembership{},
+		identity.ShareAccess{},
+		platform.ShareTenant{},
+	)
+	teacherRoutes.Get("/teacher", teacher.Dashboard).Name("dashboard")
 
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)
