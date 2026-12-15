@@ -140,6 +140,8 @@ func Web(route *routing.Router, cfg *config.Config) {
 	)
 	teacherRoutes.Get("/teacher", teacher.Dashboard).Name("dashboard")
 	teacherRoutes.Get("/teacher/classes", teacher.Classes).Name("classes.index")
+	teacherRoutes.Get("/teacher/attendance", teacher.AttendancePage).Name("attendance.index")
+	teacherRoutes.Post("/teacher/attendance", teacher.SaveAttendance).Name("attendance.store")
 
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)
